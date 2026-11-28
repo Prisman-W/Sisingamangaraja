@@ -1,0 +1,149 @@
+/* Tema: oranye dan putih, dekorasi bertema Sisingamangaraja XII */
+:root{--bg:#fff;--card:#fff;--fg:#3a2111;--muted:#7a5c48;--accent:#b84a00;--line:#ffdcbd;--gelap:#a63f00;--terang:#fff;--emas:#fff;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif}
+.wadah{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+header{background:var(--gelap);color:var(--terang);text-align:center}
+header .wadah{padding-block:48px 130px}
+header p{margin:0 auto;max-width:48ch}
+h1{margin:0 0 24px;font:800 clamp(2rem,7vw,4rem)/1.1 'Playfair Display',Georgia,serif;text-wrap:balance;animation:naik .7s ease-out}
+h1 span{display:block;color:var(--emas);overflow-wrap:anywhere}
+.tombol{display:inline-block;margin-top:24px;padding:12px 24px;border-radius:99px;background:var(--emas);color:var(--gelap);font-weight:700;text-decoration:none}
+.tenun{height:18px;background:
+  repeating-linear-gradient(135deg,transparent 0 8px,#ffb261 8px 10px,transparent 10px 18px),
+  repeating-linear-gradient(45deg,#d35400 0 8px,#ffffff 8px 10px,#f97316 10px 18px)}
+
+main{padding-block:40px}
+h2{font:700 1.8rem 'Playfair Display',Georgia,serif;margin:0}
+.catatan{color:var(--muted);margin:4px 0 20px}
+#cari{width:100%;max-width:360px;padding:12px 18px;border:2px solid var(--line);border-radius:99px;background:var(--card);color:var(--fg);font:inherit}
+:focus-visible{outline:3px solid #f97316;outline-offset:2px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:20px;margin-top:24px}
+.kartu{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:center;transition:transform .25s,box-shadow .25s}
+.kartu:hover{transform:translateY(-6px);box-shadow:0 14px 30px #0003}
+.kartu .tenun{height:10px}
+.isi{padding:24px 20px}
+.foto{width:92px;height:92px;margin:0 auto 14px;border-radius:50%;border:3px solid #ffb261;background:#d35400;color:#ffffff;display:grid;place-items:center;font:700 1.8rem 'Playfair Display',Georgia,serif;object-fit:cover}
+.kartu h3{margin:0;font-size:1.15rem;overflow-wrap:anywhere}
+.panggilan{margin:0;color:var(--accent);font-weight:700}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;text-align:left;margin:18px 0 0;font-size:.9rem}
+dt{color:var(--muted)}
+dd{margin:0;min-width:0;overflow-wrap:anywhere}
+blockquote{margin:18px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-style:italic;color:var(--muted)}
+footer{background:var(--gelap);color:var(--terang);text-align:center}
+footer p{margin:0;padding:24px 16px}
+@keyframes naik{from{transform:translateY(16px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== ANIMASI ===== */
+header{position:relative;overflow:hidden;background:linear-gradient(120deg,#c2410c,#a63f00,#b84a00,#9a3412);background-size:300% 300%;animation:gradasi 12s ease infinite}
+header .wadah{position:relative;z-index:1}
+.bara{position:absolute;z-index:0;bottom:-12px;border-radius:50%;background:var(--emas);box-shadow:0 0 10px var(--emas);opacity:0;pointer-events:none;animation:terbang linear infinite}
+h1 span{background:linear-gradient(100deg,#ffe2bd 35%,#fff 50%,#ffe2bd 65%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kilau 4s linear infinite;padding-bottom:.1em}
+header p{animation:naik .9s ease-out}
+.tombol{animation:denyut 2s infinite}
+header .tenun,footer .tenun{animation:geser 3s linear infinite}
+.kartu.muncul{animation:masuk .6s cubic-bezier(.2,.8,.2,1) backwards}
+.foto{transition:transform .6s,box-shadow .3s}
+.kartu:hover .foto{transform:rotate(360deg) scale(1.1);box-shadow:0 0 0 6px #f9731644}
+.kartu:hover{border-color:#f97316}
+#progres{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:4px;width:100%;background:linear-gradient(90deg,#d35400,#ffb261);transform-origin:left;transform:scaleX(0);z-index:20}
+@keyframes gradasi{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes terbang{10%{opacity:.8}to{transform:translate(40px,-460px);opacity:0}}
+@keyframes kilau{from{background-position:100% 0}to{background-position:-150% 0}}
+@keyframes denyut{0%{box-shadow:0 0 0 0 #ffffffaa}100%{box-shadow:0 0 0 16px #ffffff00}}
+/* satu ulangan pola tenun = 18px diagonal */
+@keyframes geser{to{background-position:25.456px 0,25.456px 0}}
+@keyframes masuk{from{opacity:0;transform:translateY(40px) scale(.92)}}
+@media (prefers-reduced-motion:reduce){.bara{display:none}}
+
+
+/* ===== DEKORASI SISINGAMANGARAJA ===== */
+.piso{display:block;width:110px;height:110px;margin:0 auto 12px;animation:ayun 5s ease-in-out infinite}
+.gelar{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;margin-bottom:8px!important}
+.rumah{position:absolute;left:0;bottom:0;width:100%;height:100px;fill:#fff;opacity:.16;pointer-events:none}
+.pahlawan{margin-bottom:48px;padding:28px 22px;border:2px solid var(--accent);outline:1px solid var(--accent);outline-offset:5px;border-radius:6px;background:var(--card)}
+.pahlawan p{max-width:65ch}
+.jejak{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px}
+.jejak li{border-top:4px solid var(--accent);padding-top:10px}
+.jejak strong{display:block;font:800 1.6rem 'Playfair Display',Georgia,serif;color:var(--accent)}
+.tombol{color:#a63f00}
+.bara{background:#fff;box-shadow:0 0 10px #ffd8a8}
+main h2{color:var(--accent)}
+@keyframes ayun{50%{transform:translateY(-8px)}}
+
+/* ===== MOTIF SINGA (gambar vektor) ===== */
+header::before,.pahlawan::after,footer::before{content:"";position:absolute;pointer-events:none;background-repeat:no-repeat;background-size:contain;background-position:center}
+header::before{inset:20px 0 110px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%0A%3Cpath%20d%3D%22M172.0%20100.0Q199.6%20108.7%20188.9%20123.8Q175.7%20118.9%20167.7%20124.6Q190.6%20142.3%20175.4%20152.8Q164.7%20143.6%20155.2%20146.3Q170.7%20170.7%20152.8%20175.4Q145.8%20163.1%20136.0%20162.4Q142.3%20190.6%20123.8%20188.9Q121.5%20175.0%20112.5%20170.9Q108.7%20199.6%2092.0%20191.6Q94.6%20177.8%2087.5%20170.9Q74.1%20196.6%2061.1%20183.4Q68.3%20171.3%2064.0%20162.4Q42.6%20181.9%2034.9%20165.1Q45.8%20156.1%2044.8%20146.3Q18.1%20157.4%2016.6%20138.9Q29.9%20134.2%2032.3%20124.6Q3.4%20125.9%208.4%20108.0Q22.4%20108.2%2028.0%20100.0Q0.4%2091.3%2011.1%2076.2Q24.3%2081.1%2032.3%2075.4Q9.4%2057.7%2024.6%2047.2Q35.3%2056.4%2044.8%2053.7Q29.3%2029.3%2047.2%2024.6Q54.2%2036.9%2064.0%2037.6Q57.7%209.4%2076.2%2011.1Q78.5%2025.0%2087.5%2029.1Q91.3%200.4%20108.0%208.4Q105.4%2022.2%20112.5%2029.1Q125.9%203.4%20138.9%2016.6Q131.7%2028.7%20136.0%2037.6Q157.4%2018.1%20165.1%2034.9Q154.2%2043.9%20155.2%2053.7Q181.9%2042.6%20183.4%2061.1Q170.1%2065.8%20167.7%2075.4Q196.6%2074.1%20191.6%2092.0Q177.6%2091.8%20172.0%20100.0Z%22/%3E%3Cpath%20d%3D%22M153.9%20110.9Q174.2%20124.0%20160.2%20135.8Q153.1%20130.0%20143.8%20133.2Q156.5%20153.8%20138.7%20158.3Q134.8%20150.1%20125.1%20149.0Q127.6%20173.0%20109.5%20169.3Q109.7%20160.2%20101.3%20155.0Q93.2%20177.7%2078.5%20166.6Q82.6%20158.5%2077.4%20150.1Q60.1%20167.0%2051.7%20150.7Q58.9%20145.1%2057.8%20135.3Q35.0%20143.1%2034.5%20124.7Q43.4%20122.8%2046.7%20113.5Q22.7%20110.6%2030.3%2093.9Q39.1%2096.0%2046.1%2089.1Q25.8%2076.0%2039.8%2064.2Q46.9%2070.0%2056.2%2066.8Q43.5%2046.2%2061.3%2041.7Q65.2%2049.9%2074.9%2051.0Q72.4%2027.0%2090.5%2030.7Q90.3%2039.8%2098.7%2045.0Q106.8%2022.3%20121.5%2033.4Q117.4%2041.5%20122.6%2049.9Q139.9%2033.0%20148.3%2049.3Q141.1%2054.9%20142.2%2064.7Q165.0%2056.9%20165.5%2075.3Q156.6%2077.2%20153.3%2086.5Q177.3%2089.4%20169.7%20106.1Q160.9%20104.0%20153.9%20110.9Z%22/%3E%0A%3Cpath%20d%3D%22M68%2074Q55%2050%2080%2062M132%2074Q145%2050%20120%2062%22/%3E%0A%3Cpath%20d%3D%22M70%2070Q100%2052%20130%2070Q142%20100%20124%20130Q112%20150%20100%20150Q88%20150%2076%20130Q58%20100%2070%2070Z%22/%3E%0A%3Cpath%20d%3D%22M76%2088Q85%2082%2095%2092M124%2088Q115%2082%20105%2092M80%2095Q86%20101%2093%2096M120%2095Q114%20101%20107%2096%22/%3E%0A%3Cpath%20d%3D%22M96%2092L93%20112M104%2092L107%20112M90%20112H110L100%20123ZM100%20123V132M100%20132Q90%20142%2082%20130M100%20132Q110%20142%20118%20130%22/%3E%0A%3Cpath%20d%3D%22M78%20118L56%20114M79%20124L58%20128M122%20118L144%20114M121%20124L142%20128%22/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%0A%3Cpath%20d%3D%22M172.0%20100.0Q199.6%20108.7%20188.9%20123.8Q175.7%20118.9%20167.7%20124.6Q190.6%20142.3%20175.4%20152.8Q164.7%20143.6%20155.2%20146.3Q170.7%20170.7%20152.8%20175.4Q145.8%20163.1%20136.0%20162.4Q142.3%20190.6%20123.8%20188.9Q121.5%20175.0%20112.5%20170.9Q108.7%20199.6%2092.0%20191.6Q94.6%20177.8%2087.5%20170.9Q74.1%20196.6%2061.1%20183.4Q68.3%20171.3%2064.0%20162.4Q42.6%20181.9%2034.9%20165.1Q45.8%20156.1%2044.8%20146.3Q18.1%20157.4%2016.6%20138.9Q29.9%20134.2%2032.3%20124.6Q3.4%20125.9%208.4%20108.0Q22.4%20108.2%2028.0%20100.0Q0.4%2091.3%2011.1%2076.2Q24.3%2081.1%2032.3%2075.4Q9.4%2057.7%2024.6%2047.2Q35.3%2056.4%2044.8%2053.7Q29.3%2029.3%2047.2%2024.6Q54.2%2036.9%2064.0%2037.6Q57.7%209.4%2076.2%2011.1Q78.5%2025.0%2087.5%2029.1Q91.3%200.4%20108.0%208.4Q105.4%2022.2%20112.5%2029.1Q125.9%203.4%20138.9%2016.6Q131.7%2028.7%20136.0%2037.6Q157.4%2018.1%20165.1%2034.9Q154.2%2043.9%20155.2%2053.7Q181.9%2042.6%20183.4%2061.1Q170.1%2065.8%20167.7%2075.4Q196.6%2074.1%20191.6%2092.0Q177.6%2091.8%20172.0%20100.0Z%22/%3E%3Cpath%20d%3D%22M153.9%20110.9Q174.2%20124.0%20160.2%20135.8Q153.1%20130.0%20143.8%20133.2Q156.5%20153.8%20138.7%20158.3Q134.8%20150.1%20125.1%20149.0Q127.6%20173.0%20109.5%20169.3Q109.7%20160.2%20101.3%20155.0Q93.2%20177.7%2078.5%20166.6Q82.6%20158.5%2077.4%20150.1Q60.1%20167.0%2051.7%20150.7Q58.9%20145.1%2057.8%20135.3Q35.0%20143.1%2034.5%20124.7Q43.4%20122.8%2046.7%20113.5Q22.7%20110.6%2030.3%2093.9Q39.1%2096.0%2046.1%2089.1Q25.8%2076.0%2039.8%2064.2Q46.9%2070.0%2056.2%2066.8Q43.5%2046.2%2061.3%2041.7Q65.2%2049.9%2074.9%2051.0Q72.4%2027.0%2090.5%2030.7Q90.3%2039.8%2098.7%2045.0Q106.8%2022.3%20121.5%2033.4Q117.4%2041.5%20122.6%2049.9Q139.9%2033.0%20148.3%2049.3Q141.1%2054.9%20142.2%2064.7Q165.0%2056.9%20165.5%2075.3Q156.6%2077.2%20153.3%2086.5Q177.3%2089.4%20169.7%20106.1Q160.9%20104.0%20153.9%20110.9Z%22/%3E%0A%3Cpath%20d%3D%22M68%2074Q55%2050%2080%2062M132%2074Q145%2050%20120%2062%22/%3E%0A%3Cpath%20d%3D%22M70%2070Q100%2052%20130%2070Q142%20100%20124%20130Q112%20150%20100%20150Q88%20150%2076%20130Q58%20100%2070%2070Z%22/%3E%0A%3Cpath%20d%3D%22M76%2088Q85%2082%2095%2092M124%2088Q115%2082%20105%2092M80%2095Q86%20101%2093%2096M120%2095Q114%20101%20107%2096%22/%3E%0A%3Cpath%20d%3D%22M96%2092L93%20112M104%2092L107%20112M90%20112H110L100%20123ZM100%20123V132M100%20132Q90%20142%2082%20130M100%20132Q110%20142%20118%20130%22/%3E%0A%3Cpath%20d%3D%22M78%20118L56%20114M79%20124L58%20128M122%20118L144%20114M121%20124L142%20128%22/%3E%3C/svg%3E");background-size:clamp(90px,22vw,260px),clamp(90px,22vw,260px);background-position:left -30px center,right -30px center;opacity:.22;animation:napas 6s ease-in-out infinite}
+.pahlawan{position:relative;overflow:hidden;isolation:isolate}
+.pahlawan::after{right:-30px;top:-20px;width:230px;height:230px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%20fill%3D%22none%22%20stroke%3D%22%23f26b0a%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%0A%3Cpath%20d%3D%22M172.0%20100.0Q199.6%20108.7%20188.9%20123.8Q175.7%20118.9%20167.7%20124.6Q190.6%20142.3%20175.4%20152.8Q164.7%20143.6%20155.2%20146.3Q170.7%20170.7%20152.8%20175.4Q145.8%20163.1%20136.0%20162.4Q142.3%20190.6%20123.8%20188.9Q121.5%20175.0%20112.5%20170.9Q108.7%20199.6%2092.0%20191.6Q94.6%20177.8%2087.5%20170.9Q74.1%20196.6%2061.1%20183.4Q68.3%20171.3%2064.0%20162.4Q42.6%20181.9%2034.9%20165.1Q45.8%20156.1%2044.8%20146.3Q18.1%20157.4%2016.6%20138.9Q29.9%20134.2%2032.3%20124.6Q3.4%20125.9%208.4%20108.0Q22.4%20108.2%2028.0%20100.0Q0.4%2091.3%2011.1%2076.2Q24.3%2081.1%2032.3%2075.4Q9.4%2057.7%2024.6%2047.2Q35.3%2056.4%2044.8%2053.7Q29.3%2029.3%2047.2%2024.6Q54.2%2036.9%2064.0%2037.6Q57.7%209.4%2076.2%2011.1Q78.5%2025.0%2087.5%2029.1Q91.3%200.4%20108.0%208.4Q105.4%2022.2%20112.5%2029.1Q125.9%203.4%20138.9%2016.6Q131.7%2028.7%20136.0%2037.6Q157.4%2018.1%20165.1%2034.9Q154.2%2043.9%20155.2%2053.7Q181.9%2042.6%20183.4%2061.1Q170.1%2065.8%20167.7%2075.4Q196.6%2074.1%20191.6%2092.0Q177.6%2091.8%20172.0%20100.0Z%22/%3E%3Cpath%20d%3D%22M153.9%20110.9Q174.2%20124.0%20160.2%20135.8Q153.1%20130.0%20143.8%20133.2Q156.5%20153.8%20138.7%20158.3Q134.8%20150.1%20125.1%20149.0Q127.6%20173.0%20109.5%20169.3Q109.7%20160.2%20101.3%20155.0Q93.2%20177.7%2078.5%20166.6Q82.6%20158.5%2077.4%20150.1Q60.1%20167.0%2051.7%20150.7Q58.9%20145.1%2057.8%20135.3Q35.0%20143.1%2034.5%20124.7Q43.4%20122.8%2046.7%20113.5Q22.7%20110.6%2030.3%2093.9Q39.1%2096.0%2046.1%2089.1Q25.8%2076.0%2039.8%2064.2Q46.9%2070.0%2056.2%2066.8Q43.5%2046.2%2061.3%2041.7Q65.2%2049.9%2074.9%2051.0Q72.4%2027.0%2090.5%2030.7Q90.3%2039.8%2098.7%2045.0Q106.8%2022.3%20121.5%2033.4Q117.4%2041.5%20122.6%2049.9Q139.9%2033.0%20148.3%2049.3Q141.1%2054.9%20142.2%2064.7Q165.0%2056.9%20165.5%2075.3Q156.6%2077.2%20153.3%2086.5Q177.3%2089.4%20169.7%20106.1Q160.9%20104.0%20153.9%20110.9Z%22/%3E%0A%3Cpath%20d%3D%22M68%2074Q55%2050%2080%2062M132%2074Q145%2050%20120%2062%22/%3E%0A%3Cpath%20d%3D%22M70%2070Q100%2052%20130%2070Q142%20100%20124%20130Q112%20150%20100%20150Q88%20150%2076%20130Q58%20100%2070%2070Z%22/%3E%0A%3Cpath%20d%3D%22M76%2088Q85%2082%2095%2092M124%2088Q115%2082%20105%2092M80%2095Q86%20101%2093%2096M120%2095Q114%20101%20107%2096%22/%3E%0A%3Cpath%20d%3D%22M96%2092L93%20112M104%2092L107%20112M90%20112H110L100%20123ZM100%20123V132M100%20132Q90%20142%2082%20130M100%20132Q110%20142%20118%20130%22/%3E%0A%3Cpath%20d%3D%22M78%20118L56%20114M79%20124L58%20128M122%20118L144%20114M121%20124L142%20128%22/%3E%3C/svg%3E");opacity:.18;z-index:-1}
+footer{position:relative;overflow:hidden}
+footer::before{left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%);background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%0A%3Cpath%20d%3D%22M172.0%20100.0Q199.6%20108.7%20188.9%20123.8Q175.7%20118.9%20167.7%20124.6Q190.6%20142.3%20175.4%20152.8Q164.7%20143.6%20155.2%20146.3Q170.7%20170.7%20152.8%20175.4Q145.8%20163.1%20136.0%20162.4Q142.3%20190.6%20123.8%20188.9Q121.5%20175.0%20112.5%20170.9Q108.7%20199.6%2092.0%20191.6Q94.6%20177.8%2087.5%20170.9Q74.1%20196.6%2061.1%20183.4Q68.3%20171.3%2064.0%20162.4Q42.6%20181.9%2034.9%20165.1Q45.8%20156.1%2044.8%20146.3Q18.1%20157.4%2016.6%20138.9Q29.9%20134.2%2032.3%20124.6Q3.4%20125.9%208.4%20108.0Q22.4%20108.2%2028.0%20100.0Q0.4%2091.3%2011.1%2076.2Q24.3%2081.1%2032.3%2075.4Q9.4%2057.7%2024.6%2047.2Q35.3%2056.4%2044.8%2053.7Q29.3%2029.3%2047.2%2024.6Q54.2%2036.9%2064.0%2037.6Q57.7%209.4%2076.2%2011.1Q78.5%2025.0%2087.5%2029.1Q91.3%200.4%20108.0%208.4Q105.4%2022.2%20112.5%2029.1Q125.9%203.4%20138.9%2016.6Q131.7%2028.7%20136.0%2037.6Q157.4%2018.1%20165.1%2034.9Q154.2%2043.9%20155.2%2053.7Q181.9%2042.6%20183.4%2061.1Q170.1%2065.8%20167.7%2075.4Q196.6%2074.1%20191.6%2092.0Q177.6%2091.8%20172.0%20100.0Z%22/%3E%3Cpath%20d%3D%22M153.9%20110.9Q174.2%20124.0%20160.2%20135.8Q153.1%20130.0%20143.8%20133.2Q156.5%20153.8%20138.7%20158.3Q134.8%20150.1%20125.1%20149.0Q127.6%20173.0%20109.5%20169.3Q109.7%20160.2%20101.3%20155.0Q93.2%20177.7%2078.5%20166.6Q82.6%20158.5%2077.4%20150.1Q60.1%20167.0%2051.7%20150.7Q58.9%20145.1%2057.8%20135.3Q35.0%20143.1%2034.5%20124.7Q43.4%20122.8%2046.7%20113.5Q22.7%20110.6%2030.3%2093.9Q39.1%2096.0%2046.1%2089.1Q25.8%2076.0%2039.8%2064.2Q46.9%2070.0%2056.2%2066.8Q43.5%2046.2%2061.3%2041.7Q65.2%2049.9%2074.9%2051.0Q72.4%2027.0%2090.5%2030.7Q90.3%2039.8%2098.7%2045.0Q106.8%2022.3%20121.5%2033.4Q117.4%2041.5%20122.6%2049.9Q139.9%2033.0%20148.3%2049.3Q141.1%2054.9%20142.2%2064.7Q165.0%2056.9%20165.5%2075.3Q156.6%2077.2%20153.3%2086.5Q177.3%2089.4%20169.7%20106.1Q160.9%20104.0%20153.9%20110.9Z%22/%3E%0A%3Cpath%20d%3D%22M68%2074Q55%2050%2080%2062M132%2074Q145%2050%20120%2062%22/%3E%0A%3Cpath%20d%3D%22M70%2070Q100%2052%20130%2070Q142%20100%20124%20130Q112%20150%20100%20150Q88%20150%2076%20130Q58%20100%2070%2070Z%22/%3E%0A%3Cpath%20d%3D%22M76%2088Q85%2082%2095%2092M124%2088Q115%2082%20105%2092M80%2095Q86%20101%2093%2096M120%2095Q114%20101%20107%2096%22/%3E%0A%3Cpath%20d%3D%22M96%2092L93%20112M104%2092L107%20112M90%20112H110L100%20123ZM100%20123V132M100%20132Q90%20142%2082%20130M100%20132Q110%20142%20118%20130%22/%3E%0A%3Cpath%20d%3D%22M78%20118L56%20114M79%20124L58%20128M122%20118L144%20114M121%20124L142%20128%22/%3E%3C/svg%3E");opacity:.14}
+footer p{position:relative}
+
+/* ===== BAYANGAN FOTO PAHLAWAN =====
+   Simpan fotonya sebagai foto/pahlawan.jpg. Atur ketebalan lewat opacity. */
+header::after{content:"";position:absolute;inset:0 0 18px;pointer-events:none;background:url("foto/pahlawan.jpg") center top/auto 100% no-repeat;opacity:.22;filter:grayscale(1);mix-blend-mode:luminosity;-webkit-mask-image:radial-gradient(closest-side,#000 45%,transparent);mask-image:radial-gradient(closest-side,#000 45%,transparent);-webkit-mask-size:min(640px,100%) 100%;mask-size:min(640px,100%) 100%;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+@keyframes napas{50%{opacity:.34}}
+
+/* ===== KARTU SPESIAL GURU ===== */
+.guru{margin-bottom:48px}
+.kartu-guru{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:28px;margin-top:24px;padding:32px 24px;border-radius:24px;border:4px solid transparent;color:#fff;
+  background:linear-gradient(135deg,#a84300,#7a2e00) padding-box,conic-gradient(from var(--putar),#ff7a00,#ffd36b,#fff,#ffd36b,#ff7a00) border-box;box-shadow:0 18px 40px #c2410c4d;animation:putar 5s linear infinite}
+@property --putar{syntax:"<angle>";inherits:false;initial-value:0deg}
+.bingkai{padding:8px;border:3px dashed #ffd36b;border-radius:50%}
+.kartu-guru .foto{width:150px;height:150px;margin:0;font-size:4rem;border-color:#ffd36b;background:#fff;color:#b84a00}
+.teks-guru{flex:1 1 260px;min-width:0;text-align:center}
+.teks-guru h3{margin:10px 0 0;font:800 1.9rem/1.2 'Playfair Display',Georgia,serif;overflow-wrap:anywhere}
+.pita{display:inline-block;padding:4px 16px;border-radius:99px;background:#ffd36b;color:#5c2200;font-weight:700;font-size:.8rem}
+.kartu-guru .panggilan,.kartu-guru dt{color:#ffe2bd}
+.kartu-guru blockquote{color:#fff;border-color:#ffd36b}
+@keyframes putar{to{--putar:360deg}}
+
+/* ===== DESAIN BARU KARTU SISWA ===== */
+.grid{gap:28px}
+.kartu{position:relative;display:flex;flex-direction:column;border:0;border-radius:24px;background:var(--card);box-shadow:0 10px 28px #9a341226,0 0 0 1px var(--line)}
+.kartu:hover{box-shadow:0 22px 44px #c2410c4d,0 0 0 2px #f97316}
+/* kilau yang menyapu saat disorot */
+.kartu::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,#ffffff66 50%,transparent 60%) 150% 0/250% 100% no-repeat;transition:background-position .7s}
+.kartu:hover::after{background-position:-50% 0}
+.sampul{position:relative;height:108px;display:flex;justify-content:space-between;align-items:flex-start;padding:14px;
+  background:repeating-linear-gradient(45deg,#ffffff24 0 2px,transparent 2px 14px),repeating-linear-gradient(-45deg,#ffffff24 0 2px,transparent 2px 14px),linear-gradient(135deg,#d35400,#8f3700)}
+.varian-1 .sampul{background:radial-gradient(circle at 50% 100%,transparent 12px,#ffffff30 13px 15px,transparent 16px) 0 0/36px 24px,linear-gradient(135deg,#b84a00,#e86100)}
+.varian-2 .sampul{background:repeating-linear-gradient(135deg,transparent 0 12px,#ffffff22 12px 18px,transparent 18px 22px,#ffd36b40 22px 24px),linear-gradient(135deg,#7a2e00,#c25100)}
+.nomor,.label-kelas{padding:3px 12px;border-radius:99px;font-size:.75rem;font-weight:700}
+.nomor{background:#fff;color:#8f3700}
+.label-kelas{background:#5c2200;color:#fff}
+.kartu .isi{flex:1;padding:0 20px 22px}
+.cincin{position:relative;width:116px;height:116px;margin:-54px auto 12px;padding:6px;border-radius:50%;background:var(--card)}
+.cincin::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#f97316,#ffd36b,#fff0d6,#f97316);animation:berputar 6s linear infinite}
+.cincin .foto{position:relative;width:104px;height:104px;margin:0;border:3px solid var(--card)}
+.kartu:hover .cincin .foto{transform:scale(1.08);box-shadow:none}
+.kartu h3{font:700 1.3rem/1.3 'Playfair Display',Georgia,serif}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+.chip{padding:4px 12px;border-radius:99px;border:1px solid #f9731666;background:#f9731617;font-size:.82rem;font-weight:700}
+.cita{margin-top:14px;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,#f973161f,#ffd36b33)}
+.cita small{display:block;color:var(--muted)}
+.cita strong{color:var(--accent);font-size:1.05rem;overflow-wrap:anywhere}
+.kartu.slot .sampul{filter:saturate(.7)}
+.kartu.slot .chip,.kartu.slot .cita{background:transparent;border:1px dashed #f9731680}
+.kartu.slot .cita strong{color:var(--muted)}
+@keyframes berputar{to{transform:rotate(360deg)}}
+
+/* ===== HIASAN SESUAI HOBI & CITA-CITA ===== */
+.hias,.latar{position:absolute;pointer-events:none;fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.hias{stroke:#fff;opacity:.75;width:34px;height:34px;animation:melayang 3s ease-in-out infinite alternate}
+.hias-0{left:12%;top:52px}
+.hias-1{right:12%;top:52px;animation-delay:-1s}
+.hias-2{left:29%;top:12px;width:24px;height:24px;animation-delay:-2s}
+.hias-3{right:29%;top:12px;width:24px;height:24px;animation-delay:-.5s}
+.kartu .isi{position:relative;z-index:1}
+.latar{stroke:#f97316;opacity:.13;width:74px;height:74px}
+.latar-0{left:-16px;top:130px;transform:rotate(-18deg)}
+.latar-1{right:-14px;top:176px;transform:rotate(16deg)}
+.latar-2{left:8px;top:230px;width:48px;height:48px;transform:rotate(12deg)}
+.latar-3{right:14px;top:118px;width:46px;height:46px;transform:rotate(-12deg)}
+@keyframes melayang{from{transform:translateY(-4px) rotate(-6deg)}to{transform:translateY(5px) rotate(6deg)}}

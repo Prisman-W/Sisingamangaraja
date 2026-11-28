@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelas 12 - Sisingamangaraja</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wadah">
+    <svg class="piso" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 6"/><g transform="rotate(35 60 60)"><path d="M60 10 L67 30 L64 74 H56 L53 30 Z" fill="#fff"/><path d="M60 18 V70" stroke="#c25100" stroke-width="1.5"/><rect x="47" y="73" width="26" height="6" rx="3" fill="#ffc978"/><path d="M55 79 H65 L67 101 Q60 112 53 101 Z" fill="#ffc978"/></g><g transform="rotate(-35 60 60)"><path d="M60 10 L67 30 L64 74 H56 L53 30 Z" fill="#fff"/><path d="M60 18 V70" stroke="#c25100" stroke-width="1.5"/><rect x="47" y="73" width="26" height="6" rx="3" fill="#ffc978"/><path d="M55 79 H65 L67 101 Q60 112 53 101 Z" fill="#ffc978"/></g></svg>
+    <p class="gelar">Semangat Sisingamangaraja XII</p>
+    <h1>Kelas 12 <span>Sisingamangaraja</span></h1>
+    <p>Kenali teman-teman sekelas kami, lengkap dengan hobi, cita-cita, dan motto hidupnya.</p>
+    <a class="tombol" href="#siswa">Lihat Biodata</a>
+  </div>
+  <svg class="rumah" viewBox="0 0 1050 100" preserveAspectRatio="none" aria-hidden="true"><g transform="translate(0 0)"><path d="M0 100V70L90 15Q120 60 175 62Q230 60 260 15L350 70V100Z"/></g><g transform="translate(350 0)"><path d="M0 100V70L90 15Q120 60 175 62Q230 60 260 15L350 70V100Z"/></g><g transform="translate(700 0)"><path d="M0 100V70L90 15Q120 60 175 62Q230 60 260 15L350 70V100Z"/></g></svg>
+  <div class="tenun"></div>
+</header>
+<main class="wadah" id="siswa">
+  <section class="pahlawan" aria-labelledby="judul-pahlawan">
+    <h2 id="judul-pahlawan">Sang Pahlawan</h2>
+    <p>Sisingamangaraja XII adalah pemimpin dari Tanah Batak yang berjuang melawan penjajahan Belanda.</p>
+    <ul class="jejak">
+      <li><strong>1845</strong>Lahir di Bakkara, Tapanuli.</li>
+      <li><strong>1907</strong>Gugur pada 17 Juni dalam pertempuran di Dairi.</li>
+      <li><strong>1961</strong>Ditetapkan sebagai Pahlawan Nasional.</li>
+    </ul>
+  </section>
+  <section class="guru" aria-labelledby="judul-guru">
+    <h2 id="judul-guru">Wali Kelas</h2>
+    <article class="kartu-guru" id="guru"></article>
+  </section>
+  <h2>Biodata Siswa</h2>
+  <p class="catatan">34 siswa. Slot bernomor belum diisi.</p>
+  <input type="search" id="cari" placeholder="Cari nama, hobi, atau cita-cita" aria-label="Cari siswa">
+  <div class="grid" id="grid"></div>
+  <p id="kosong" aria-live="polite"></p>
+</main>
+<footer><div class="tenun"></div><p>Kelas 12 - Sisingamangaraja</p></footer>
+<script>
+// GANTI data contoh di bawah ini dengan data siswa.
+// foto: isi dengan nama file (mis. "foto/andi.jpg"), atau kosongkan untuk memakai inisial.
+const siswa = [
+  { nama: "Prisman Warasi", panggilan: "Prisman", hobi: "Coding, AI Enthusiast", citaCita: "Web Developer", motto: "", foto: "foto/prisman.jpg" },
+  { nama: "Siswa 02", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 03", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 04", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 05", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 06", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 07", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 08", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 09", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 10", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 11", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 12", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 13", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 14", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 15", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 16", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 17", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 18", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 19", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 20", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 21", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 22", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 23", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 24", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 25", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 26", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 27", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 28", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 29", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 30", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 31", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 32", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 33", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 34", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+];
+
+function buat(tag, teks, kelas) {
+  const el = document.createElement(tag);
+  if (teks) el.textContent = teks;
+  if (kelas) el.className = kelas;
+  return el;
+}
+
+// Efek miring 3D mengikuti kursor (hanya untuk mouse)
+function miringkan(kartu) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  kartu.addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    const k = kartu.getBoundingClientRect();
+    const x = (e.clientX - k.left) / k.width - .5, y = (e.clientY - k.top) / k.height - .5;
+    kartu.style.transform = `perspective(800px) rotateX(${-y * 8}deg) rotateY(${x * 8}deg) translateY(-6px)`;
+  });
+  kartu.addEventListener("pointerleave", () => kartu.style.transform = "");
+}
+
+// ===== HIASAN LATAR BERDASARKAN HOBI & CITA-CITA =====
+// Tiap tema: [kata kunci, gambar ikon]. Tambah baris baru untuk tema lain.
+const TEMA = [
+  [/cod(e|ing)|program|ngoding|web|developer|software/i, '<path d="M15 13 5 24l10 11M33 13l10 11-10 11M28 9l-8 30"/>'],
+  [/\bai\b|artificial|kecerdasan|robot|machine learning/i, '<rect x="13" y="13" width="22" height="22" rx="4"/><path d="M19 5v8M29 5v8M19 35v8M29 35v8M5 19h8M5 29h8M35 19h8M35 29h8"/><circle cx="24" cy="24" r="4"/>'],
+  [/web|situs|frontend|front-end/i, '<rect x="5" y="9" width="38" height="30" rx="4"/><path d="M5 18h38M11 13.5h.1M17 13.5h.1M12 26h14M12 32h22"/>'],
+  [/futsal|bola|soccer/i, '<circle cx="24" cy="24" r="18"/><path d="M24 15l9 7-4 10H19l-4-10zM24 15V6M33 22l8-3M29 32l5 8M19 32l-5 8M15 22l-8-3"/>'],
+  [/olahraga|basket|voli|badminton|bulu ?tangkis|renang|lari|atlet|gym/i, '<path d="M14 7h20v12a10 10 0 0 1-20 0zM14 11H6c0 8 4 11 9 11M34 11h8c0 8-4 11-9 11M24 29v9M15 42h18l-3-4H18z"/>'],
+  [/musik|nyanyi|menyanyi|bernyanyi|penyanyi|gitar|piano|musisi/i, '<path d="M18 36V11l22-5v25"/><circle cx="12" cy="36" r="6"/><circle cx="34" cy="31" r="6"/>'],
+  [/gambar|lukis|seni|desain|design|animasi|ilustr/i, '<path d="M24 6C13 6 5 14 5 24s8 18 18 18c6 0 2-7 7-9s13 2 13-9S35 6 24 6z"/><path d="M15 20h.1M23 14h.1M33 18h.1M14 30h.1"/>'],
+  [/baca|buku|tulis|menulis|sastra|penulis/i, '<path d="M24 12C19 8 11 8 5 11v28c6-3 14-3 19 1 5-4 13-4 19-1V11c-6-3-14-3-19 1v28"/>'],
+  [/guru|dosen|pengajar|mengajar/i, '<path d="M3 18 24 8l21 10-21 10zM12 23v12c6 6 18 6 24 0V23M45 18v14"/>'],
+  [/dokter|perawat|bidan|medis|kesehatan|apoteker/i, '<path d="M19 6h10v13h13v10H29v13H19V29H6V19h13z"/>'],
+  [/g[ai]me|gaming|gamer|esport/i, '<path d="M14 14h20c7 0 10 12 10 19 0 6-6 6-10-2H14c-4 8-10 8-10 2 0-7 3-19 10-19zM15 19v8M11 23h8M32 21h.1M36 26h.1"/>'],
+  [/usaha|bisnis|wirausaha|dagang|pengusaha/i, '<rect x="5" y="15" width="38" height="27" rx="4"/><path d="M17 15V8h14v7M5 27h38M24 24v6"/>'],
+  [/arsitek|insinyur|teknik|bangun/i, '<path d="M6 42h36M11 42V18l13-11 13 11v24M20 42V29h8v13"/>'],
+  [/polisi|tentara|tni|polri|prajurit/i, '<path d="M24 5l17 6v13c0 10-7 16-17 20C14 40 7 34 7 24V11zM24 15l3 7h7l-6 4 2 8-6-5-6 5 2-8-6-4h7z"/>'],
+  [/masak|memasak|chef|koki|kuliner/i, '<path d="M14 28c-12-1-10-18 3-15 2-9 12-9 14 0 13-3 15 14 3 15v13H14zM14 35h20"/>'],
+  [/tari|menari|dance/i, '<path d="M24 5l5 13 14 6-14 5-5 14-5-14-14-5 14-6z"/>'],
+  [/foto|video|konten|youtube|film/i, '<rect x="5" y="14" width="38" height="27" rx="5"/><path d="M16 14l4-7h8l4 7"/><circle cx="24" cy="27" r="8"/>']
+];
+
+function hiasLatar(kartu, sampul, s) {
+  const teks = (s.hobi || "") + " " + (s.citaCita || "");
+  const cocok = TEMA.filter(t => t[0].test(teks)).slice(0, 4);
+  if (!cocok.length) return;
+  const ikon = (isi, kelas) => `<svg class="${kelas}" viewBox="0 0 48 48" aria-hidden="true">${isi}</svg>`;
+  // ikon kecil di banner (posisi kiri & kanan foto)
+  sampul.insertAdjacentHTML("beforeend", Array.from({ length: 4 }, (_, i) => ikon(cocok[i % cocok.length][1], "hias hias-" + i)).join(""));
+  // ikon besar samar di latar badan kartu
+  kartu.insertAdjacentHTML("beforeend", Array.from({ length: 4 }, (_, i) => ikon(cocok[i % cocok.length][1], "latar latar-" + i)).join(""));
+}
+
+function tampilkan(kata = "") {
+  const q = kata.trim().toLowerCase();
+  const hasil = siswa.filter(s => [s.nama, s.panggilan, s.hobi, s.citaCita].join(" ").toLowerCase().includes(q));
+  document.getElementById("grid").replaceChildren(...hasil.map(s => {
+    const kartu = buat("article", "", "kartu");
+    const isi = buat("div", "", "isi");
+    let foto;
+    if (s.foto) {
+      foto = buat("img", "", "foto");
+      foto.src = s.foto;
+      foto.alt = "Foto " + s.nama;
+    } else {
+      const inisial = /^Siswa \d+$/.test(s.nama) ? s.nama.slice(6) : s.nama.split(" ").slice(-2).map(k => k[0]).join("");
+      foto = buat("div", inisial, "foto");
+    }
+    const nomor = String(siswa.indexOf(s) + 1).padStart(2, "0");
+    kartu.classList.add("varian-" + (siswa.indexOf(s) % 3));
+    if (!s.hobi && !s.citaCita) kartu.classList.add("slot");
+
+    const sampul = buat("div", "", "sampul");
+    sampul.append(buat("span", "No. " + nomor, "nomor"), buat("span", "Kelas 12", "label-kelas"));
+    const cincin = buat("div", "", "cincin");
+    cincin.append(foto);
+
+    const hobi = buat("div", "", "chips");
+    (s.hobi || "Hobi belum diisi").split(",").forEach(h => hobi.append(buat("span", h.trim(), "chip")));
+    const cita = buat("div", "", "cita");
+    cita.append(buat("small", "Cita-cita"), buat("strong", s.citaCita || "Belum diisi"));
+
+    isi.append(cincin, buat("h3", s.nama), buat("p", s.panggilan || "Data belum diisi", "panggilan"), hobi, cita);
+    if (s.motto) isi.append(buat("blockquote", s.motto));
+    kartu.append(sampul, isi);
+    hiasLatar(kartu, sampul, s);
+    miringkan(kartu);
+    return kartu;
+  }));
+  document.getElementById("kosong").textContent = hasil.length ? "" : "Siswa tidak ditemukan. Coba kata lain.";
+}
+
+// ===== BIODATA GURU: isi di sini =====
+const guru = { nama: "Nama Wali Kelas", jabatan: "Wali Kelas 12 - Sisingamangaraja", mapel: "", pesan: "", foto: "" };
+
+(function tampilkanGuru() {
+  let foto;
+  if (guru.foto) {
+    foto = buat("img", "", "foto");
+    foto.src = guru.foto;
+    foto.alt = "Foto " + guru.nama;
+  } else foto = buat("div", "★", "foto");
+  const bingkai = buat("div", "", "bingkai");
+  bingkai.append(foto);
+  const teks = buat("div", "", "teks-guru");
+  const dl = buat("dl");
+  dl.append(buat("dt", "Mata pelajaran"), buat("dd", guru.mapel || "Belum diisi"));
+  teks.append(buat("span", "★ Guru Kebanggaan", "pita"), buat("h3", guru.nama), buat("p", guru.jabatan, "panggilan"), dl,
+    buat("blockquote", guru.pesan || "Pesan untuk siswa belum diisi."));
+  document.getElementById("guru").append(bingkai, teks);
+})();
+
+document.getElementById("cari").addEventListener("input", e => tampilkan(e.target.value));
+tampilkan();
+</script>
+<div id="progres" aria-hidden="true"></div>
+<script>
+const tenang = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Percikan emas di header
+const kepala = document.querySelector("header");
+for (let i = 0; i < 24; i++) {
+  const bara = document.createElement("i");
+  bara.className = "bara";
+  bara.setAttribute("aria-hidden", "true");
+  const ukuran = 2 + Math.random() * 4 + "px";
+  Object.assign(bara.style, {
+    width: ukuran, height: ukuran,
+    left: Math.random() * 100 + "%",
+    animationDuration: 5 + Math.random() * 6 + "s",
+    animationDelay: -Math.random() * 10 + "s"
+  });
+  kepala.append(bara);
+}
+
+// Kartu muncul bergantian saat digulir ke layar
+if (!tenang && "IntersectionObserver" in window) {
+  const pengamat = new IntersectionObserver(daftar => {
+    daftar.filter(d => d.isIntersecting).forEach((d, i) => {
+      d.target.style.animationDelay = i * 0.12 + "s";
+      d.target.classList.add("muncul");
+      // lepas kelas setelah selesai agar efek hover tetap halus
+      d.target.addEventListener("animationend", () => d.target.classList.remove("muncul"), { once: true });
+      pengamat.unobserve(d.target);
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".kartu").forEach(k => pengamat.observe(k));
+}
+
+// Garis progres gulir
+addEventListener("scroll", () => {
+  const maks = document.documentElement.scrollHeight - innerHeight;
+  document.getElementById("progres").style.transform = `scaleX(${maks > 0 ? scrollY / maks : 0})`;
+}, { passive: true });
+</script>
+</body>
+</html>
