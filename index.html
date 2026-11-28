@@ -15,7 +15,7 @@
     <p class="gelar">Selamat datang di Sisingamangaraja</p>
     <h1>Kelas 12 <span>Sisingamangaraja</span></h1>
     <p>Kenali teman-teman sekelas kami, lengkap dengan hobi, cita-cita, dan motto hidupnya.</p>
-    <a class="tombol" href="#siswa">Lihat Biodata</a>
+    <a class="tombol" href="#siswa">Lihat Biodata</a> <a class="tombol tombol-memory" href="#memory">Lihat Memory</a>
   </div>
   <svg class="rumah" viewBox="0 0 1050 100" preserveAspectRatio="none" aria-hidden="true"><g transform="translate(0 0)"><path d="M0 100V70L90 15Q120 60 175 62Q230 60 260 15L350 70V100Z"/></g><g transform="translate(350 0)"><path d="M0 100V70L90 15Q120 60 175 62Q230 60 260 15L350 70V100Z"/></g><g transform="translate(700 0)"><path d="M0 100V70L90 15Q120 60 175 62Q230 60 260 15L350 70V100Z"/></g></svg>
   <div class="tenun"></div>
@@ -39,8 +39,29 @@
   <input type="search" id="cari" placeholder="Cari nama, hobi, atau cita-cita" aria-label="Cari siswa">
   <div class="grid" id="grid"></div>
   <p id="kosong" aria-live="polite"></p>
+  <section class="memori" id="memory" aria-labelledby="judul-memory">
+    <h2 id="judul-memory">Memory</h2>
+    <p class="catatan">Cerita Sisingamangaraja yang tersimpan dalam foto.</p>
+    <button type="button" class="album" id="buka-memory" aria-expanded="false" aria-controls="isi-memory">
+      <span class="tumpukan" aria-hidden="true"><i></i><i></i><i><b>★</b></i></span>
+      <strong id="teks-album">Buka Memory</strong>
+      <small>19 foto kenangan</small>
+    </button>
+    <div id="isi-memory" hidden>
+      <div class="alat">
+        <div class="saring" role="group" aria-label="Kategori foto">
+          <button type="button" data-k="semua" aria-pressed="true">Semua</button>
+          <button type="button" data-k="kelas" aria-pressed="false">Di Kelas</button>
+          <button type="button" data-k="lomba" aria-pressed="false">Tim &amp; Piala</button>
+          <button type="button" data-k="bersama" aria-pressed="false">Kebersamaan</button>
+        </div>
+        <button type="button" class="putar-semua" id="putar-memory">▶ Putar Kenangan</button>
+      </div>
+      <div class="galeri" id="galeri"></div>
+    </div>
+  </section>
 </main>
-<footer><div class="tenun"></div><p>Kelas 12 - Sisingamangaraja</p></footer>
+<footer><div class="tenun"></div><p>Kelas 12 - Sisingamangaraja</p><p class="kredit">Web dibuat oleh <strong>"Marlong"</strong> · powered by <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a></p></footer>
 <script>
 // GANTI data contoh di bawah ini dengan data siswa.
 // foto: isi dengan nama file (mis. "foto/andi.jpg"), atau kosongkan untuk memakai inisial.
@@ -339,6 +360,164 @@ addEventListener("scroll", () => {
   baris.className = "baris";
   baris.append(pecah("Kelas", "putih"), " ", pecah("12", "angka"));
   h1.replaceChildren(baris, " ", pecah("Sisingamangaraja", "nama"));
+})();
+</script>
+<script>
+// ===== MEMORY: FOTO KENANGAN =====
+(function () {
+  // [nomor file, kategori, keterangan] — ubah keterangan di sini
+  const KENANGAN = [
+    [1,"kelas","Santai bareng di kelas"], [2,"kelas","Welcome to Sisingamangaraja"], [3,"kelas","Lambaian tangan satu kelas"], [4,"kelas","Gaya kompak di kelas"],
+    [5,"lomba","Tim Sisinga dan pialanya"], [6,"lomba","Lionqueen beraksi"], [7,"lomba","Lionqueen pose tidur"], [8,"lomba","Lionqueen dan ekspresi seru"],
+    [9,"lomba","Satu kelas dan dua piala"], [10,"lomba","Semua menunjuk ke satu arah"], [11,"lomba","Salam kompak"], [12,"lomba","Tim Sisinga bergaya"], [13,"lomba","Formasi Tim Sisinga"],
+    [14,"bersama","Seru-seruan di lapangan"], [15,"bersama","Gaya bebas di halaman sekolah"], [16,"bersama","Kompak berbaju hitam"],
+    [17,"bersama","Nongkrong seragam putih abu-abu"], [18,"bersama","Salam dari barisan putih abu-abu"], [19,"kelas","Swafoto seragam cokelat"]
+  ];
+  const berkas = (n, kecil) => "foto/memory/" + String(n).padStart(2, "0") + (kecil ? "-kecil" : "") + ".jpg";
+  const $ = id => document.getElementById(id);
+  const tombol = $("buka-memory"), isi = $("isi-memory"), galeri = $("galeri");
+  const tenang = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let kategori = "semua", daftar = KENANGAN, posisi = 0, jam = null, awalX = null;
+
+  function susun() {
+    daftar = KENANGAN.filter(k => kategori === "semua" || k[1] === kategori);
+    galeri.replaceChildren(...daftar.map((k, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "polaroid";
+      b.style.setProperty("--i", i);
+      b.style.setProperty("--miring", ((i * 7) % 9 - 4) * .7 + "deg");
+      const img = document.createElement("img");
+      img.src = berkas(k[0], true); img.alt = k[2]; img.loading = "lazy"; img.decoding = "async";
+      const ket = document.createElement("span");
+      ket.textContent = k[2];
+      b.append(img, ket);
+      b.addEventListener("click", () => lihat(i));
+      return b;
+    }));
+  }
+
+  // foto baru dimuat setelah album dibuka
+  tombol.addEventListener("click", () => {
+    const buka = isi.hidden;
+    isi.hidden = !buka;
+    tombol.setAttribute("aria-expanded", buka);
+    tombol.classList.toggle("terbuka", buka);
+    $("teks-album").textContent = buka ? "Tutup Memory" : "Buka Memory";
+    if (buka) susun();
+  });
+
+  isi.querySelector(".saring").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    kategori = b.dataset.k;
+    b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    susun();
+  });
+
+  // ---- penampil layar penuh ----
+  const d = document.createElement("dialog");
+  d.className = "penampil";
+  d.setAttribute("aria-label", "Foto kenangan");
+  d.innerHTML = '<button type="button" class="p-tutup" aria-label="Tutup">✕</button><figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>' +
+    '<div class="p-kendali"><button type="button" class="p-mundur" aria-label="Foto sebelumnya">‹</button><button type="button" class="p-putar">▶ Putar</button><button type="button" class="p-maju" aria-label="Foto berikutnya">›</button></div>';
+  document.body.append(d);
+  const gambar = d.querySelector("img"), teks = d.querySelector("figcaption"), tPutar = d.querySelector(".p-putar");
+
+  function tampil(i) {
+    posisi = (i + daftar.length) % daftar.length;
+    const k = daftar[posisi];
+    gambar.src = berkas(k[0]); gambar.alt = k[2];
+    teks.textContent = k[2] + "  •  " + (posisi + 1) + " / " + daftar.length;
+    gambar.classList.remove("masuk"); void gambar.offsetWidth; gambar.classList.add("masuk");
+  }
+  function berhenti() { clearInterval(jam); jam = null; tPutar.textContent = "▶ Putar"; d.classList.remove("memutar"); }
+  function putar() { berhenti(); jam = setInterval(() => tampil(posisi + 1), 3500); tPutar.textContent = "❚❚ Jeda"; d.classList.add("memutar"); }
+  function lihat(i) { tampil(i); document.documentElement.classList.add("terkunci"); d.showModal(); }
+  function geser(arah) { berhenti(); tampil(posisi + arah); }
+
+  d.querySelector(".p-mundur").addEventListener("click", () => geser(-1));
+  d.querySelector(".p-maju").addEventListener("click", () => geser(1));
+  tPutar.addEventListener("click", () => jam ? berhenti() : putar());
+  d.querySelector(".p-tutup").addEventListener("click", () => d.close());
+  d.addEventListener("click", e => { if (e.target === d) d.close(); });
+  d.addEventListener("close", () => { berhenti(); document.documentElement.classList.remove("terkunci"); });
+  d.addEventListener("keydown", e => { if (e.key === "ArrowLeft") geser(-1); if (e.key === "ArrowRight") geser(1); });
+  gambar.addEventListener("touchstart", e => awalX = e.touches[0].clientX, { passive: true });
+  gambar.addEventListener("touchend", e => {
+    const jarak = e.changedTouches[0].clientX - awalX;
+    if (Math.abs(jarak) > 40) geser(jarak < 0 ? 1 : -1);
+  }, { passive: true });
+  $("putar-memory").addEventListener("click", () => { lihat(0); if (!tenang) putar(); });
+})();
+</script>
+<script>
+// ===== STIKER EMOJI & GERAK LUWES UNTUK MEMORY =====
+(function () {
+  // ganti emoji di sini
+  const STIKER = ["😆","🥳","✨","📸","🧡","😎","🏆","🔥","🤩","🎉","💫","🤗","⭐","😁"];
+  const tenang = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const galeri = document.getElementById("galeri"), penampil = document.querySelector("dialog.penampil");
+  const stiker = (isi, kelas) => {
+    const s = document.createElement("span");
+    s.className = "stiker " + kelas; s.textContent = isi; s.setAttribute("aria-hidden", "true");
+    return s;
+  };
+
+  // foto muncul membal saat masuk ke layar
+  const pengamat = "IntersectionObserver" in window && !tenang ? new IntersectionObserver(daftar => {
+    daftar.filter(d => d.isIntersecting).forEach((d, i) => {
+      d.target.style.setProperty("--tunda", i * 90 + "ms");
+      d.target.classList.add("hadir");
+      pengamat.unobserve(d.target);
+    });
+  }, { threshold: .1 }) : null;
+
+  new MutationObserver(() => {
+    galeri.querySelectorAll(".polaroid").forEach((p, i) => {
+      p.append(stiker(STIKER[i * 2 % STIKER.length], "atas"), stiker(STIKER[(i * 2 + 3) % STIKER.length], "bawah"));
+      p.style.setProperty("--irama", -(i % 7) * .65 + "s");
+      if (pengamat) pengamat.observe(p); else p.classList.add("hadir");
+    });
+  }).observe(galeri, { childList: true });
+
+  // hujan emoji dari titik yang diklik
+  function pesta(x, y, jumlah, wadah) {
+    if (tenang || !Element.prototype.animate) return;
+    for (let i = 0; i < jumlah; i++) {
+      const e = stiker(STIKER[Math.floor(Math.random() * STIKER.length)], "terbang-emoji");
+      e.style.left = x + "px"; e.style.top = y + "px";
+      wadah.append(e);
+      const dx = (Math.random() - .5) * 320, naik = -(90 + Math.random() * 170), putar = (Math.random() - .5) * 540;
+      e.animate([
+        { transform: "translate(-50%,-50%) scale(.2)", opacity: 1 },
+        { transform: `translate(calc(-50% + ${dx * .7}px), calc(-50% + ${naik}px)) rotate(${putar * .6}deg) scale(1.2)`, opacity: 1, offset: .45 },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${naik + 190}px)) rotate(${putar}deg) scale(.8)`, opacity: 0 }
+      ], { duration: 1100 + Math.random() * 600, easing: "cubic-bezier(.25,.6,.5,1)" }).onfinish = () => e.remove();
+    }
+  }
+  const album = document.getElementById("buka-memory");
+  album.addEventListener("click", () => {
+    if (album.getAttribute("aria-expanded") !== "true") return;
+    const k = album.querySelector(".tumpukan").getBoundingClientRect();
+    pesta(k.left + k.width / 2, k.top + k.height / 2, 26, document.body);
+  });
+
+  // stiker di sudut foto layar penuh, berganti tiap pindah foto
+  if (!penampil) return;
+  const gambar = penampil.querySelector("img"), bingkai = document.createElement("div");
+  bingkai.className = "bingkai-foto";
+  gambar.before(bingkai);
+  const sudut = ["s1", "s2", "s3", "s4"].map(k => stiker("", k));
+  bingkai.append(gambar, ...sudut);
+  let giliran = 0;
+  new MutationObserver(() => {
+    giliran++;
+    sudut.forEach((s, i) => {
+      s.textContent = STIKER[(giliran * 4 + i * 3) % STIKER.length];
+      if (!tenang && s.animate) s.animate([{ scale: 0, rotate: "-90deg" }, { scale: 1.35, rotate: "15deg", offset: .65 }, { scale: 1, rotate: "0deg" }],
+        { duration: 650, delay: 120 + i * 90, easing: "ease-out", fill: "backwards" });
+    });
+  }).observe(gambar, { attributes: true, attributeFilter: ["src"] });
 })();
 </script>
 </body>
