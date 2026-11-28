@@ -85,8 +85,12 @@ footer::before{left:50%;top:50%;width:150px;height:150px;transform:translate(-50
 footer p{position:relative}
 
 /* ===== BAYANGAN FOTO PAHLAWAN =====
-   Simpan fotonya sebagai foto/pahlawan.jpg. Atur ketebalan lewat opacity. */
+   Nonaktif karena fotonya belum ada. Untuk mengaktifkan:
+   1. Simpan fotonya sebagai foto/pahlawan.jpg
+   2. Pindahkan penutup komentar ke atas baris header::after
+   Atur ketebalan lewat opacity.
 header::after{content:"";position:absolute;inset:0 0 18px;pointer-events:none;background:url("foto/pahlawan.jpg") center top/auto 100% no-repeat;opacity:.22;filter:grayscale(1);mix-blend-mode:luminosity;-webkit-mask-image:radial-gradient(closest-side,#000 45%,transparent);mask-image:radial-gradient(closest-side,#000 45%,transparent);-webkit-mask-size:min(640px,100%) 100%;mask-size:min(640px,100%) 100%;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+*/
 @keyframes napas{50%{opacity:.34}}
 
 /* ===== KARTU SPESIAL GURU ===== */
