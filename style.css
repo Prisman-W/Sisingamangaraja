@@ -306,3 +306,20 @@ footer .kredit{padding-top:0;margin-top:-14px;font-size:.88rem;color:#ffe2bd}
 @media (prefers-reduced-motion:reduce){.polaroid{opacity:1}}
 .memori{overflow-x:clip;padding-inline:6px;margin-inline:-6px}.galeri{padding-inline:8px}
 .galeri{grid-template-columns:repeat(auto-fill,minmax(min(190px,calc(50% - 12px)),1fr))}@media (max-width:600px){.polaroid .stiker{font-size:1.5rem}}
+
+/* ===== INSTAGRAM ===== */
+.baris-ig{margin-top:18px}
+.tombol-ig{display:inline-flex;gap:8px;align-items:center;padding:9px 20px;border-radius:99px;background:#fff2e3;color:#8f3700;font-weight:700;text-decoration:none;text-shadow:none;transition:scale .35s cubic-bezier(.34,1.8,.5,1)}
+.tombol-ig:hover{scale:1.07}
+.sosmed{margin-top:40px}
+.kartu-ig{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px;padding:24px 20px;border-radius:24px;color:#fff;text-decoration:none;text-align:center;background:linear-gradient(120deg,#8f3700,#b84a00,#7a2e00,#a84300);background-size:300% 300%;box-shadow:0 14px 32px #c2410c55;animation:gradasi 8s ease infinite;transition:scale .4s cubic-bezier(.34,1.7,.5,1)}
+.kartu-ig:hover{scale:1.02}
+.kartu-ig:active,.tombol-ig:active{scale:.97}
+.ig-ikon{display:grid;place-items:center;width:68px;height:68px;border-radius:20px;background:#fff;font-size:2.2rem;animation:goyang 3s ease-in-out infinite}
+.ig-teks{display:flex;flex-direction:column;flex:1 1 200px;min-width:0}
+.ig-teks strong{font:800 1.5rem 'Playfair Display',Georgia,serif}
+.ig-akun{font-weight:700;color:#ffe2bd;overflow-wrap:anywhere}
+.ig-teks small{color:#ffeedd}
+.ig-tombol{padding:10px 22px;border-radius:99px;background:#fff;color:#8f3700;font-weight:700}
+.ig-tombol b{display:inline-block;animation:dorong 1.4s ease-in-out infinite}
+@keyframes dorong{50%{translate:5px 0}}
