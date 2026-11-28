@@ -214,24 +214,46 @@ for (let i = 0; i < 24; i++) {
   kepala.append(bara);
 }
 
-// Kartu muncul bergantian saat digulir ke layar
+// ===== ANIMASI SCROLL HALUS =====
 if (!tenang && "IntersectionObserver" in window) {
   const pengamat = new IntersectionObserver(daftar => {
     daftar.filter(d => d.isIntersecting).forEach((d, i) => {
-      d.target.style.animationDelay = i * 0.12 + "s";
-      d.target.classList.add("muncul");
-      // lepas kelas setelah selesai agar efek hover tetap halus
-      d.target.addEventListener("animationend", () => d.target.classList.remove("muncul"), { once: true });
-      pengamat.unobserve(d.target);
+      const el = d.target;
+      el.style.setProperty("--jeda", i * 90 + "ms");
+      el.classList.remove("tunggu");
+      // setelah selesai, kembalikan transisi normal agar efek hover tetap responsif
+      setTimeout(() => el.classList.remove("halus"), 900 + i * 90);
+      pengamat.unobserve(el);
     });
-  }, { threshold: 0.15 });
-  document.querySelectorAll(".kartu").forEach(k => pengamat.observe(k));
+  }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+
+  document.querySelectorAll(".pahlawan, .guru, .kartu").forEach(el => {
+    if (el.getBoundingClientRect().top < innerHeight) return; // yang sudah terlihat dibiarkan
+    el.classList.add("halus", "tunggu");
+    pengamat.observe(el);
+  });
+
+  // jeda animasi hiasan di luar layar supaya scroll lebih ringan
+  const penghemat = new IntersectionObserver(daftar => {
+    daftar.forEach(d => d.target.classList.toggle("jeda", !d.isIntersecting));
+  }, { rootMargin: "150px" });
+  const amati = () => document.querySelectorAll("header, .guru, .kartu, footer").forEach(el => penghemat.observe(el));
+  amati();
+  // kartu dibuat ulang saat pencarian
+  new MutationObserver(() => { penghemat.disconnect(); amati(); })
+    .observe(document.getElementById("grid"), { childList: true });
 }
 
-// Garis progres gulir
+// Garis progres gulir, diperbarui sekali per frame
+let menunggu = false;
 addEventListener("scroll", () => {
-  const maks = document.documentElement.scrollHeight - innerHeight;
-  document.getElementById("progres").style.transform = `scaleX(${maks > 0 ? scrollY / maks : 0})`;
+  if (menunggu) return;
+  menunggu = true;
+  requestAnimationFrame(() => {
+    const maks = document.documentElement.scrollHeight - innerHeight;
+    document.getElementById("progres").style.transform = `scaleX(${maks > 0 ? scrollY / maks : 0})`;
+    menunggu = false;
+  });
 }, { passive: true });
 </script>
 </body>
