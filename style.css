@@ -154,3 +154,81 @@ header::after{content:"";position:absolute;inset:0 0 18px;pointer-events:none;ba
 .halus{transition:opacity .8s cubic-bezier(.22,1,.36,1) var(--jeda,0ms),translate .8s cubic-bezier(.22,1,.36,1) var(--jeda,0ms)!important}
 .tunggu{opacity:0;translate:0 32px}
 .jeda,.jeda *,.jeda::before,.jeda::after,.jeda *::before,.jeda *::after{animation-play-state:paused!important}
+
+/* ===== ANIMASI SAAT DIAM (IDLE) ===== */
+.cincin{animation:mengapung 3.6s ease-in-out infinite}
+.varian-1 .cincin{animation-delay:-1.2s}
+.varian-2 .cincin{animation-delay:-2.4s}
+.kartu .sampul{overflow:hidden}
+.sampul::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;pointer-events:none;background:linear-gradient(100deg,transparent,#ffffff59,transparent);transform:translateX(-120%);animation:lintas 5s ease-in-out infinite}
+.varian-1 .sampul::after{animation-delay:-1.7s}
+.varian-2 .sampul::after{animation-delay:-3.4s}
+.chip{animation:bernapas 3s ease-in-out infinite}
+.chip:nth-child(2n){animation-delay:-1.5s}
+.latar{animation:hanyut 5s ease-in-out infinite alternate}
+.latar-1,.latar-3{animation-delay:-2.5s}
+.nomor{animation:bernapas 4s ease-in-out infinite}
+.bingkai{animation:mengapung 4s ease-in-out infinite}
+.jejak li{animation:mengapung 5s ease-in-out infinite}
+.jejak li:nth-child(2){animation-delay:-1.6s}
+.jejak li:nth-child(3){animation-delay:-3.2s}
+@keyframes mengapung{50%{translate:0 -7px}}
+@keyframes lintas{0%{transform:translateX(-120%)}45%,100%{transform:translateX(340%)}}
+@keyframes bernapas{50%{scale:1.06}}
+@keyframes hanyut{to{translate:0 -10px;rotate:12deg}}
+
+/* ===== POP-UP FOKUS ===== */
+#grid .kartu,#guru{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.terkunci{overflow:hidden}
+.fokus{width:min(420px,calc(100% - 32px));max-height:calc(100% - 32px);padding:0;border:0;background:transparent;color:var(--fg);overflow-y:auto;overscroll-behavior:contain}
+.fokus[open]{animation:pop .5s cubic-bezier(.2,1.35,.4,1)}
+.fokus::backdrop{background:#1f0d00b8;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);animation:redup .35s ease}
+.fokus.keluar{animation:pergi .22s ease forwards}
+.fokus.keluar::backdrop{opacity:0;transition:opacity .22s}
+.fokus-bingkai{position:relative;padding:6px}
+.fokus .kartu{box-shadow:0 0 0 3px #f97316,0 0 40px #f9731680;cursor:default}
+.fokus .kartu::after{display:none}
+.fokus .sampul{height:140px;padding-right:64px}
+.fokus .hias-0,.fokus .hias-1{top:76px}
+.fokus .cincin{width:156px;height:156px;margin-top:-72px}
+.fokus .cincin .foto{width:144px;height:144px}
+.fokus .kartu h3{font-size:1.7rem}
+.fokus .isi>*{animation-fill-mode:backwards}
+.fokus .isi>h3,.fokus .isi>.panggilan,.fokus .isi>.cita,.fokus .isi>blockquote{animation:susul .45s ease-out .15s backwards}
+.fokus .isi>.cita,.fokus .isi>blockquote{animation-delay:.28s}
+.fokus .kartu-guru{padding-top:60px;max-width:100%}
+.tutup{position:absolute;top:18px;right:18px;z-index:5;width:40px;height:40px;border:0;border-radius:50%;background:#fff;color:#8f3700;font:700 1.1rem system-ui;cursor:pointer;box-shadow:0 2px 10px #0005;transition:rotate .25s}
+.tutup:hover{rotate:90deg}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(50px)}}
+@keyframes pergi{to{opacity:0;transform:scale(.85) translateY(24px)}}
+@keyframes redup{from{opacity:0}}
+@keyframes susul{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after,.fokus::backdrop{animation:none!important}}
+.fokus .hias-2,.fokus .hias-3{display:none}
+
+/* ===== HEADER: FOTO KELAS DENGAN BAYANGAN ORANYE ===== */
+header{background:#9a3412;animation:none}
+.foto-kelas{position:absolute;top:0;left:0;width:100%;height:min(56.25vw,640px);overflow:hidden;pointer-events:none}
+.foto-kelas::before{content:"";position:absolute;inset:0;background:url("foto/kelas.jpg") center 45%/cover no-repeat;animation:dekat 16s ease-in-out infinite alternate}
+.foto-kelas::after{content:"";position:absolute;inset:0 0 -2px;background:linear-gradient(180deg,#c2410c26 0%,#c2410c14 42%,#c2410c99 72%,#9a3412 100%)}
+header .wadah{padding-block:calc(min(56.25vw,640px) - 90px) 130px;text-shadow:0 2px 14px #4a1500cc}
+header .piso{filter:drop-shadow(0 3px 8px #4a150099)}
+header .tombol{text-shadow:none}
+header::before{top:min(56.25vw,640px)}
+.gelar{font-size:.9rem;line-height:1.5}
+@keyframes dekat{to{transform:scale(1.08)}}
+
+/* ===== JUDUL HIDUP ===== */
+header h1{animation:none;font-size:clamp(1.8rem,8vw,4.5rem)}
+header h1 span{display:inline;background:none;animation:none;padding:0;color:#fff;overflow-wrap:normal}
+header h1 .baris{display:block}
+header h1 .kata{display:inline-block;white-space:nowrap}
+header h1 .nama{display:block}
+header h1 .huruf{display:inline-block;animation:jatuh .7s cubic-bezier(.2,1.5,.4,1) calc(var(--i) * 55ms) backwards,ombak 3.2s ease-in-out calc(1.8s + var(--i) * 90ms) infinite}
+header h1 .nama .huruf{color:#ffd9a8}
+header h1 .angka{margin-left:.05em;animation:detak 2.4s ease-in-out infinite}
+header h1 .angka .huruf{color:#ffd36b;text-shadow:0 0 18px #ff8a1f,0 3px 0 #7a2e00}
+@keyframes jatuh{from{opacity:0;transform:translateY(-.9em) rotate(-18deg) scale(1.4)}}
+@keyframes ombak{0%,40%,100%{translate:0 0}20%{translate:0 -.18em;color:#fff;text-shadow:0 0 16px #ffd36b,0 6px 12px #4a150099}}
+@keyframes detak{50%{scale:1.14}}
+@media (max-width:700px){header .wadah{padding-top:calc(56.25vw - 12px)}header .piso{width:72px;height:72px}}

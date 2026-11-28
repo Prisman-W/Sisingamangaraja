@@ -9,9 +9,10 @@
 </head>
 <body>
 <header>
+  <div class="foto-kelas" role="img" aria-label="Foto bersama kelas di halaman sekolah"></div>
   <div class="wadah">
     <svg class="piso" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 6"/><g transform="rotate(35 60 60)"><path d="M60 10 L67 30 L64 74 H56 L53 30 Z" fill="#fff"/><path d="M60 18 V70" stroke="#c25100" stroke-width="1.5"/><rect x="47" y="73" width="26" height="6" rx="3" fill="#ffc978"/><path d="M55 79 H65 L67 101 Q60 112 53 101 Z" fill="#ffc978"/></g><g transform="rotate(-35 60 60)"><path d="M60 10 L67 30 L64 74 H56 L53 30 Z" fill="#fff"/><path d="M60 18 V70" stroke="#c25100" stroke-width="1.5"/><rect x="47" y="73" width="26" height="6" rx="3" fill="#ffc978"/><path d="M55 79 H65 L67 101 Q60 112 53 101 Z" fill="#ffc978"/></g></svg>
-    <p class="gelar">Semangat Sisingamangaraja XII</p>
+    <p class="gelar">Selamat datang di Sisingamangaraja</p>
     <h1>Kelas 12 <span>Sisingamangaraja</span></h1>
     <p>Kenali teman-teman sekelas kami, lengkap dengan hobi, cita-cita, dan motto hidupnya.</p>
     <a class="tombol" href="#siswa">Lihat Biodata</a>
@@ -255,6 +256,90 @@ addEventListener("scroll", () => {
     menunggu = false;
   });
 }, { passive: true });
+</script>
+<script>
+// ===== POP-UP FOKUS SAAT BIODATA DIKLIK =====
+(function () {
+  const dialog = document.createElement("dialog");
+  if (typeof dialog.showModal !== "function") return;
+  dialog.className = "fokus";
+  dialog.innerHTML = '<div class="fokus-bingkai"><button type="button" class="tutup" aria-label="Tutup biodata">✕</button><div class="fokus-isi"></div></div>';
+  document.body.append(dialog);
+  const wadah = dialog.querySelector(".fokus-isi");
+  let menutup = false;
+
+  function buka(kartu) {
+    const salinan = kartu.cloneNode(true);
+    salinan.classList.remove("halus", "tunggu", "jeda");
+    ["style", "tabindex", "role", "aria-label", "aria-haspopup", "id"].forEach(a => salinan.removeAttribute(a));
+    wadah.replaceChildren(salinan);
+    dialog.setAttribute("aria-label", "Biodata " + kartu.querySelector("h3").textContent);
+    document.documentElement.classList.add("terkunci");
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+
+  function tutup() {
+    if (menutup) return;
+    menutup = true;
+    dialog.classList.add("keluar");
+    setTimeout(() => { dialog.close(); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 220);
+  }
+
+  dialog.addEventListener("close", () => {
+    menutup = false;
+    dialog.classList.remove("keluar");
+    document.documentElement.classList.remove("terkunci");
+  });
+  dialog.addEventListener("cancel", e => { e.preventDefault(); tutup(); }); // tombol Esc
+  dialog.addEventListener("click", e => {
+    if (e.target === dialog || e.target.closest(".tutup")) tutup();
+  });
+
+  // buat kartu bisa diklik dan dipilih lewat keyboard (termasuk kartu hasil pencarian)
+  function siapkan() {
+    document.querySelectorAll("#grid .kartu, #guru").forEach(k => {
+      k.tabIndex = 0;
+      k.setAttribute("role", "button");
+      k.setAttribute("aria-haspopup", "dialog");
+      k.setAttribute("aria-label", "Buka biodata " + k.querySelector("h3").textContent);
+    });
+  }
+  siapkan();
+  new MutationObserver(siapkan).observe(document.getElementById("grid"), { childList: true });
+
+  const pilih = e => e.target.closest("#grid .kartu, #guru");
+  document.addEventListener("click", e => { const k = pilih(e); if (k) buka(k); });
+  document.addEventListener("keydown", e => {
+    const k = pilih(e);
+    if (k && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); buka(k); }
+  });
+})();
+</script>
+<script>
+// ===== JUDUL HIDUP: pecah per huruf =====
+(function () {
+  const h1 = document.querySelector("header h1");
+  h1.setAttribute("aria-label", h1.textContent.replace(/\s+/g, " ").trim());
+  let i = 0;
+  const pecah = (teks, kelas) => {
+    const kata = document.createElement("span");
+    kata.className = "kata " + kelas;
+    kata.setAttribute("aria-hidden", "true");
+    for (const h of teks) {
+      const s = document.createElement("span");
+      s.className = "huruf";
+      s.textContent = h;
+      s.style.setProperty("--i", i++);
+      kata.append(s);
+    }
+    return kata;
+  };
+  const baris = document.createElement("span");
+  baris.className = "baris";
+  baris.append(pecah("Kelas", "putih"), " ", pecah("12", "angka"));
+  h1.replaceChildren(baris, " ", pecah("Sisingamangaraja", "nama"));
+})();
 </script>
 </body>
 </html>
