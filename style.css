@@ -359,3 +359,36 @@ footer .kredit{margin-top:0;padding-top:30px}
 /* ujung lidah api lancip */
 .api .lidah i{border-radius:0;clip-path:polygon(58% 0,57% 14%,68% 28%,84% 44%,96% 63%,97% 77%,87% 90%,70% 100%,30% 100%,13% 90%,3% 76%,5% 61%,17% 45%,24% 55%,29% 37%,45% 22%);background:radial-gradient(ellipse at 50% 88%,#fff6b0 0 20%,#ffc21a 40%,#ff6a00 66%,#f02a00 100%)}
 .api .lidah i::after{left:25%;bottom:4%;width:50%;height:55%;border-radius:0;clip-path:polygon(46% 0,66% 30%,94% 62%,86% 88%,66% 100%,34% 100%,14% 88%,8% 64%,32% 36%);background:linear-gradient(#ff9d00,#fff3a0 75%)}
+
+/* ===== STRUKTUR KELAS ===== */
+.struktur{margin:48px 0;text-align:center}
+.bagan{display:flex;flex-direction:column;align-items:center;max-width:560px;margin:24px auto 0}
+.simpul{display:flex;flex-direction:column;align-items:center;gap:4px;width:min(230px,100%);min-width:0;margin:0;padding:16px 10px 14px;border:2px solid #f9731666;border-radius:20px;background:linear-gradient(#fff,#fff4e8);color:#4a2206;font:inherit;text-align:center;box-shadow:0 10px 24px #7a2e0022;transition:scale .3s,box-shadow .3s}
+button.simpul{cursor:pointer}
+button.simpul:hover,button.simpul:focus-visible{scale:1.05;box-shadow:0 16px 32px #c2410c55}
+.simpul .bulat{position:relative;display:block;margin-bottom:6px}
+.simpul .wajah{display:grid;place-items:center;width:64px;height:64px;overflow:hidden;border:3px solid #fff;border-radius:50%;background:linear-gradient(135deg,#ff8a1f,#9a3412);color:#fff;font:800 1.3rem 'Playfair Display',Georgia,serif;box-shadow:0 0 0 3px #f97316}
+.simpul .wajah img{width:100%;height:100%;object-fit:cover}
+.simpul .lencana{position:absolute;right:-12px;bottom:-6px;font-size:1.4rem;filter:drop-shadow(0 2px 3px #0005);animation:goyang 2.8s ease-in-out calc(var(--u) * -.4s) infinite}
+.simpul small{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#a84300}
+.simpul strong{font:700 1rem/1.3 'Playfair Display',Georgia,serif;overflow-wrap:anywhere}
+.simpul.kosong{border-style:dashed}
+.simpul.kosong strong{font:italic .9rem inherit;font-family:inherit;color:#7c5a45}
+.simpul.puncak{width:min(260px,100%);border-color:#ffb347;background:linear-gradient(135deg,#b84a00,#7a2e00);color:#fff}
+.simpul.puncak small{color:#ffd98a}
+.simpul.puncak strong,.simpul.puncak.kosong strong{color:#fff}
+.simpul.ketua{width:min(250px,100%);border-color:#f97316;border-width:3px}
+.simpul.ketua .wajah{width:76px;height:76px}
+.bagan .garis{display:block;width:4px;height:28px;border-radius:4px;background:linear-gradient(#f97316,#ffb347);transform-origin:top}
+.bagan .deret{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;padding-top:20px;justify-items:center}
+.bagan .deret::before{content:"";position:absolute;top:0;left:25%;right:25%;height:20px;border:4px solid #f97316;border-bottom:0;border-radius:12px 12px 0 0}
+.bagan .deret .simpul{width:100%;height:100%}
+.bagan .empat::before{left:50%;right:auto;width:4px;margin-left:-2px;border:0;background:#f97316;border-radius:4px}
+.bagan.menunggu .simpul:not(.muncul){opacity:0}
+.bagan.menunggu .garis:not(.muncul){transform:scaleY(0)}
+.bagan.menunggu .simpul.muncul{animation:tampil-simpul .7s cubic-bezier(.25,1.4,.45,1) backwards}
+.bagan.menunggu .garis.muncul{animation:tarik-garis .5s ease-out .15s backwards}
+@keyframes tampil-simpul{from{opacity:0;transform:translateY(36px) scale(.7)}}
+@keyframes tarik-garis{from{transform:scaleY(0)}}
+.bagan .kolom{display:flex;flex-direction:column;align-items:center;width:100%;min-width:0}
+.bagan .deret .kolom .simpul{height:auto;min-height:166px}

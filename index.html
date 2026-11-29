@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kelas 12 - Sisingamangaraja</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="style.css?v=fff894bf">
+<link rel="stylesheet" href="style.css?v=94e48007">
 </head>
 <body>
 <header>
@@ -34,6 +34,11 @@
   <section class="guru" aria-labelledby="judul-guru">
     <h2 id="judul-guru">Wali Kelas</h2>
     <article class="kartu-guru" id="guru"></article>
+  </section>
+  <section class="struktur" id="struktur" aria-labelledby="judul-struktur">
+    <h2 id="judul-struktur">Struktur Kelas</h2>
+    <p class="catatan">Susunan pengurus Kelas 12 - Sisingamangaraja.</p>
+    <div class="bagan" id="bagan"></div>
   </section>
   <h2>Biodata Siswa</h2>
   <p class="catatan">34 siswa. Slot bernomor belum diisi.</p>
@@ -634,6 +639,68 @@ addEventListener("scroll", () => {
         { duration: 650, delay: 120 + i * 90, easing: "ease-out", fill: "backwards" });
     });
   }).observe(gambar, { attributes: true, attributeFilter: ["src"] });
+})();
+</script>
+<script>
+// ===== STRUKTUR KELAS =====
+// Isi dengan NOMOR siswa (1 - 34). Angka 0 = belum diisi. Contoh: ketua: 2
+const PENGURUS = {
+  ketua: 0, wakil: 0, sekretaris: 0, bendahara: 0, wakilSekretaris: 0
+};
+(function () {
+  const bagan = document.getElementById("bagan");
+  let urut = 0;
+
+  function simpul(ikon, jabatan, orang, kelas, klik) {
+    const el = buat(klik ? "button" : "div", "", "simpul " + (kelas || "") + (orang ? "" : " kosong"));
+    if (klik) { el.type = "button"; el.setAttribute("aria-haspopup", "dialog"); el.addEventListener("click", klik); }
+    el.style.setProperty("--u", urut++);
+    const wajah = buat("span", "", "wajah");
+    if (orang && orang.foto) {
+      const img = buat("img"); img.src = orang.foto; img.alt = "";
+      wajah.append(img);
+    } else wajah.textContent = orang ? orang.nama.split(" ").slice(0, 2).map(k => k[0]).join("") : "?";
+    const lencana = buat("span", ikon, "lencana");
+    lencana.setAttribute("aria-hidden", "true");
+    const bulat = buat("span", "", "bulat");
+    bulat.append(wajah, lencana);
+    el.append(bulat, buat("small", jabatan), buat("strong", orang ? orang.nama : "Belum diisi"));
+    return el;
+  }
+
+  // posisi siswa: klik untuk membuka biodatanya
+  function pengurus(ikon, jabatan, kunci, kelas) {
+    const orang = siswa[PENGURUS[kunci] - 1];
+    const buka = orang && (() => {
+      const cari = () => [...document.querySelectorAll("#grid .kartu")].find(k => k.querySelector("h3").textContent === orang.nama);
+      if (!cari()) { document.getElementById("cari").value = ""; tampilkan(); }
+      cari().click();
+    });
+    return simpul(ikon, jabatan, orang, kelas, buka);
+  }
+  const garis = () => { const g = buat("span", "", "garis"); g.setAttribute("aria-hidden", "true"); g.style.setProperty("--u", urut); return g; };
+  const deret = (isi, kelas) => { const d = buat("div", "", "deret " + kelas); d.append(...isi); return d; };
+
+  const kolom = isi => { const k = buat("div", "", "kolom"); k.append(...isi); return k; };
+  bagan.append(
+    pengurus("👑", "Ketua", "ketua", "ketua"),
+    garis(), pengurus("⭐", "Wakil Ketua", "wakil"),
+    garis(), deret([
+      kolom([pengurus("📝", "Sekretaris", "sekretaris"), garis(), pengurus("✏️", "Wakil Sekretaris", "wakilSekretaris")]),
+      kolom([pengurus("💰", "Bendahara", "bendahara")])
+    ], "dua")
+  );
+
+  // bagan muncul bertahap saat di-scroll
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    bagan.classList.add("menunggu");
+    [...bagan.querySelectorAll(".simpul, .garis")].forEach(el => {
+      const pengamat = new IntersectionObserver(d => {
+        if (d[0].isIntersecting) { el.classList.add("muncul"); pengamat.disconnect(); }
+      }, { threshold: .15 });
+      pengamat.observe(el);
+    });
+  }
 })();
 </script>
 </body>
