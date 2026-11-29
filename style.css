@@ -342,3 +342,20 @@ footer .kredit{padding-top:0;margin-top:-14px;font-size:.88rem;color:#ffe2bd}
 /* efek buram diberikan ke isi halaman satu per satu, bukan ke lapisan latar */
 html:has(dialog.fokus[open]) :is(header,footer,main>:not(#grid),#grid>.kartu){filter:blur(4px)}
 @media (prefers-reduced-motion:reduce){.fokus .fokus-bingkai{animation:none!important}}
+
+/* ===== API PADA TULISAN MARLONG ===== */
+footer .kredit{margin-top:0;padding-top:30px}
+.api{position:relative;display:inline-block;margin:0 6px;isolation:isolate;white-space:nowrap}
+.api strong{position:relative;z-index:1;font-size:1.3rem;font-weight:800;color:#fff6cf;-webkit-text-stroke:3px #5a1400;paint-order:stroke fill;animation:bara-teks 1.1s ease-in-out infinite alternate}
+.api .lidah,.api .percik{position:absolute;left:0;right:0;bottom:35%;height:0;pointer-events:none}
+.api .lidah{z-index:0;filter:drop-shadow(0 0 6px #ff6a00) drop-shadow(0 0 12px #ff3d00)}
+.api .lidah i{position:absolute;left:var(--x);bottom:0;width:var(--l);height:var(--t);translate:-50% 0;transform-origin:50% 100%;border-radius:50% 50% 45% 45%/72% 72% 28% 28%;background:radial-gradient(ellipse at 50% 85%,#fff3a0 0 18%,#ffc21a 36%,#ff6a00 60%,#e11d00 82%,transparent 100%);animation:jilat .75s ease-in-out var(--d) infinite alternate}
+.api .lidah i::after{content:"";position:absolute;left:30%;bottom:68%;width:40%;height:55%;border-radius:50% 50% 50% 50%/80% 80% 20% 20%;background:linear-gradient(#e11d0000,#ff5a00);animation:jilat .5s ease-in-out var(--d) infinite alternate-reverse}
+.api .percik{z-index:2}
+.api .percik b{position:absolute;left:var(--x);bottom:6px;width:4px;height:4px;border-radius:50%;background:#ffd84d;box-shadow:0 0 6px 2px #ff6a00;opacity:0;animation:percik 2.2s ease-out var(--d) infinite}
+@keyframes jilat{0%{transform:scale(1,.82) skewX(-9deg)}50%{transform:scale(.88,1.14) skewX(5deg)}100%{transform:scale(1.08,.96) skewX(10deg)}}
+@keyframes bara-teks{from{text-shadow:0 0 6px #ffb300,0 -2px 10px #ff6a00,0 -4px 18px #e11d00}to{text-shadow:0 0 10px #ffd000,0 -4px 16px #ff7a00,0 -8px 28px #ff2d00}}
+@keyframes percik{0%{opacity:0;translate:0 0;scale:1}15%{opacity:1}100%{opacity:0;translate:var(--g) -52px;scale:.3}}
+/* ujung lidah api lancip */
+.api .lidah i{border-radius:0;clip-path:polygon(58% 0,57% 14%,68% 28%,84% 44%,96% 63%,97% 77%,87% 90%,70% 100%,30% 100%,13% 90%,3% 76%,5% 61%,17% 45%,24% 55%,29% 37%,45% 22%);background:radial-gradient(ellipse at 50% 88%,#fff6b0 0 20%,#ffc21a 40%,#ff6a00 66%,#f02a00 100%)}
+.api .lidah i::after{left:25%;bottom:4%;width:50%;height:55%;border-radius:0;clip-path:polygon(46% 0,66% 30%,94% 62%,86% 88%,66% 100%,34% 100%,14% 88%,8% 64%,32% 36%);background:linear-gradient(#ff9d00,#fff3a0 75%)}
