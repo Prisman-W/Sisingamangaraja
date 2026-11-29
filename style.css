@@ -392,3 +392,20 @@ button.simpul:hover,button.simpul:focus-visible{scale:1.05;box-shadow:0 16px 32p
 @keyframes tarik-garis{from{transform:scaleY(0)}}
 .bagan .kolom{display:flex;flex-direction:column;align-items:center;width:100%;min-width:0}
 .bagan .deret .kolom .simpul{height:auto;min-height:166px}
+
+/* "Marlong" bisa diklik */
+button.api{padding:4px 2px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .3s cubic-bezier(.34,1.8,.5,1)}
+button.api:hover{scale:1.1}
+button.api:active{scale:.93}
+button.api:focus-visible{outline:2px dashed #fff;outline-offset:6px;border-radius:8px}
+
+/* ===== TOMBOL KEMBALI KE ATAS ===== */
+#ke-atas{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;display:grid;place-items:center;width:52px;height:52px;padding:0;border:3px solid #fff;border-radius:50%;background:linear-gradient(135deg,#ff8a1f,#b84a00);cursor:pointer;box-shadow:0 8px 22px #7a2e0066;opacity:0;visibility:hidden;translate:0 24px;scale:.6;transition:opacity .3s,translate .4s cubic-bezier(.34,1.7,.5,1),scale .4s cubic-bezier(.34,1.7,.5,1),visibility 0s .4s;-webkit-tap-highlight-color:transparent}
+#ke-atas.tampil{opacity:1;visibility:visible;translate:0 0;scale:1;transition-delay:0s}
+#ke-atas:hover{scale:1.12}
+#ke-atas:active{scale:.9}
+#ke-atas:focus-visible{outline:3px solid #7a2e00;outline-offset:3px}
+#ke-atas svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:naik 1.5s ease-in-out infinite}
+@keyframes naik{0%,100%{translate:0 2px}50%{translate:0 -4px}}
+/* ruang di bawah agar tombol tidak menutupi teks footer di layar sempit */
+@media (max-width:760px){footer .kredit{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}}
