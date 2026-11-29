@@ -558,3 +558,50 @@ header .tahun{width:fit-content;max-width:100%;margin:-4px auto 16px;padding:6px
 main h2{width:fit-content;max-width:100%;margin-inline:auto}
 main .pahlawan h2{width:fit-content;margin-inline:0}
 h2 .pita-ulos,.pahlawan h2 .pita-ulos{left:0;right:0;width:auto;margin-left:0}
+
+/* ===== TOMBOL ORBIT BIODATA ===== */
+.orbit{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin:12px 0 20px;padding:14px 0 22px;border:0;border-radius:28px;background:radial-gradient(circle 150px at 50% 159px,#ffd9a880,#fff3e8 55%,#fff3e800);color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.orbit:focus-visible{outline:3px solid var(--oranye);outline-offset:2px}
+.panggung{position:relative;display:block;width:280px;max-width:100%;height:290px}
+.lintasan{position:absolute;left:50%;top:50%;width:216px;height:216px;margin:-108px 0 0 -108px;border:2px dashed #d9500b66;border-radius:50%}
+.pusat{position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;border:4px solid var(--oranye);border-radius:50%;background:#fff;box-shadow:0 8px 24px #d9500b4d}
+.pusat svg{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);fill:var(--oranye)}
+.pusat::after{content:"";position:absolute;inset:-4px;border:3px solid #ff8a1f;border-radius:50%;opacity:0;animation:pancar 2.8s ease-out infinite}
+.satelit{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;gap:4px;width:50px;height:66px;margin:-33px 0 0 -25px;padding-top:8px;border:1px solid #f0b48a;border-radius:10px;background:linear-gradient(#c4530f 0 24px,#fff 24px);box-shadow:0 5px 12px #24100a33;animation:edar 18s linear calc(var(--i) * -3s) infinite}
+.satelit :is(img,b){width:30px;height:30px;border:2px solid #fff;border-radius:50%;background:var(--oranye);color:#fff;object-fit:cover;font:800 .75rem/26px 'Figtree',system-ui,sans-serif;text-align:center}
+.satelit u{width:30px;height:4px;border-radius:2px;background:#f0c3a3}
+.satelit u:last-child{width:20px}
+@keyframes edar{from{transform:rotate(0deg) translateY(-108px) rotate(0deg)}to{transform:rotate(360deg) translateY(-108px) rotate(-360deg)}}
+.orbit strong{font:400 1.45rem 'Young Serif',Georgia,serif;color:var(--gorga)}
+.orbit small{color:var(--muted);font-size:.9rem}
+.orbit.jeda *,.orbit.jeda *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.satelit{animation:none;transform:rotate(calc(var(--i) * 60deg)) translateY(-108px) rotate(calc(var(--i) * -60deg))}.pusat::after{animation:none}}
+
+/* ===== BUKA/TUTUP BIODATA LEBIH MULUS ===== */
+/* kartu di luar layar tidak digambar dulu, jadi daftar 34 siswa jauh lebih ringan dibuka */
+#grid .kartu{content-visibility:auto;contain-intrinsic-block-size:auto 400px}
+#grid .kartu.slot{contain-intrinsic-block-size:auto 129px}
+/* hiasan di dalam kartu istirahat selama transisi buka/tutup */
+#isi-biodata.bergerak *,#isi-biodata.bergerak *::before,#isi-biodata.bergerak *::after{animation:none!important}
+
+/* ===== KARTU MARLONG TERBAKAR ===== */
+.fokus{overflow-x:hidden}
+.kobar{display:none;position:absolute;inset:6px;pointer-events:none}
+.fokus.berapi .kobar{display:block}
+.kanvas-api{display:none;position:absolute;z-index:2;pointer-events:none;max-width:none}
+.fokus.berapi .kanvas-api{display:block}
+.fokus.berapi{padding-top:max(60px,env(safe-area-inset-top,0px))}
+.fokus.berapi .fokus-bingkai{width:min(420px,calc(100% - 22px))}
+.fokus .fokus-isi{position:relative;z-index:1}
+.fokus .tutup{z-index:5}
+.kobar-cahaya{z-index:0;border-radius:26px;box-shadow:0 0 28px 12px #ff5a00a6,0 -22px 60px 18px #ff3d0066}
+/* percikan bara beterbangan */
+.kobar-bara{z-index:3}
+.kobar-bara b{position:absolute;left:var(--x);top:var(--y);width:5px;height:5px;border-radius:50%;background:#ffe066;box-shadow:0 0 6px 2px #ff6a00;opacity:0;animation:bara-naik var(--w) ease-out var(--d) infinite}
+@keyframes bara-naik{0%{opacity:0;transform:translate3d(0,0,0) scale(1)}15%{opacity:1}100%{opacity:0;transform:translate3d(var(--g),-110px,0) scale(.3)}}
+/* badan kartu: bagian atas membara, bawah diberi ruang kosong untuk api */
+.fokus.berapi .kartu{position:relative;box-shadow:0 0 22px 4px #ff6a0099}
+.fokus.berapi .kartu .sampul{background-color:#8a1800;background-image:linear-gradient(#4a0b00,#a82400 55%,#ea5a00)}
+.fokus.berapi .kartu .isi{padding-bottom:68px}
+/* api di bagian atas kartu, di belakang foto & label */
+.api-sampul{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;max-width:none}

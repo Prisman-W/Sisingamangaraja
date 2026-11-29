@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kelas 12 - Sisingamangaraja</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap">
-<link rel="stylesheet" href="style.css?v=47f21ad4">
+<link rel="stylesheet" href="style.css?v=24789851">
 </head>
 <body>
 <header>
@@ -75,10 +75,20 @@
   </section>
   <section class="biodata" id="siswa" aria-labelledby="judul-siswa">
     <h2 id="judul-siswa">Biodata Siswa<span class="pita-ulos" aria-hidden="true"></span></h2>
-    <p class="catatan">34 siswa. Ketuk kartu untuk melihat biodata. Kartu kecil belum diisi.</p>
-    <input type="search" id="cari" placeholder="Cari nama, hobi, atau cita-cita" aria-label="Cari siswa">
-    <div class="grid" id="grid"></div>
-    <p id="kosong" aria-live="polite"></p>
+    <button type="button" class="orbit" id="buka-biodata" aria-expanded="false" aria-controls="isi-biodata">
+      <span class="panggung" id="panggung" aria-hidden="true">
+        <i class="lintasan"></i>
+        <span class="pusat"><svg viewBox="0 0 64 64"><circle cx="32" cy="22" r="13"/><path d="M8 58c0-13 10.7-21 24-21s24 8 24 21z"/></svg></span>
+      </span>
+      <strong id="teks-biodata">Buka Biodata Siswa</strong>
+      <small>34 siswa</small>
+    </button>
+    <div id="isi-biodata" hidden>
+      <p class="catatan">34 siswa. Ketuk kartu untuk melihat biodata. Kartu kecil belum diisi.</p>
+      <input type="search" id="cari" placeholder="Cari nama, hobi, atau cita-cita" aria-label="Cari siswa">
+      <div class="grid" id="grid"></div>
+      <p id="kosong" aria-live="polite"></p>
+    </div>
   </section>
 </main>
 <footer><div class="tenun"></div><p>Kelas 12 - Sisingamangaraja</p><p class="kredit">Web dibuat oleh <button type="button" class="api" id="marlong" aria-haspopup="dialog" aria-label="Marlong, buka biodata Prisman Warasi"><span class="lidah" aria-hidden="true"><i style="--x:4%;--l:15px;--t:26px;--d:0s"></i><i style="--x:15%;--l:19px;--t:38px;--d:-0.35s"></i><i style="--x:27%;--l:16px;--t:30px;--d:-0.7s"></i><i style="--x:39%;--l:22px;--t:44px;--d:-0.15s"></i><i style="--x:51%;--l:18px;--t:34px;--d:-0.55s"></i><i style="--x:63%;--l:21px;--t:42px;--d:-0.9s"></i><i style="--x:75%;--l:17px;--t:31px;--d:-0.25s"></i><i style="--x:87%;--l:18px;--t:36px;--d:-0.65s"></i><i style="--x:96%;--l:13px;--t:24px;--d:-0.45s"></i></span><span class="percik" aria-hidden="true"><b style="--x:12%;--d:0s;--g:-14px"></b><b style="--x:30%;--d:-0.8s;--g:10px"></b><b style="--x:48%;--d:-1.5s;--g:-6px"></b><b style="--x:62%;--d:-0.4s;--g:16px"></b><b style="--x:78%;--d:-1.9s;--g:-12px"></b><b style="--x:90%;--d:-1.1s;--g:8px"></b></span><strong>"Marlong"</strong></button> · powered by <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a></p></footer>
@@ -279,7 +289,7 @@ if (!tenang && "IntersectionObserver" in window) {
   const penghemat = new IntersectionObserver(daftar => {
     daftar.forEach(d => d.target.classList.toggle("jeda", !d.isIntersecting));
   }, { rootMargin: "150px" });
-  const amati = () => document.querySelectorAll("header, .guru, .kartu, footer").forEach(el => penghemat.observe(el));
+  const amati = () => document.querySelectorAll("header, .guru, .kartu, .orbit, footer").forEach(el => penghemat.observe(el));
   amati();
   // kartu dibuat ulang saat pencarian
   new MutationObserver(() => { penghemat.disconnect(); amati(); })
@@ -316,15 +326,144 @@ addEventListener("scroll", () => {
   let jalan = [];
   const hentikan = () => { jalan.forEach(a => a.cancel()); jalan = []; };
 
+  // ---- kartu Marlong (biodata Prisman) sedang terbakar ----
+  const bara = Array.from({ length: 12 }, (_, i) => {
+    const b = document.createElement("b");
+    // percikan hanya naik di tepi luar kartu, supaya tulisan tidak tertutup
+    b.style.cssText = `--x:${i % 2 ? -(i % 3) : 100 + i % 3}%;--y:${12 + i * 47 % 84}%;--g:${i * 13 % 33 - 16}px;--w:${1.5 + i * 7 % 12 / 10}s;--d:${-(i * 11 % 26) / 10}s`;
+    return b;
+  });
+  const lapisBara = document.createElement("div"), cahaya = document.createElement("div");
+  lapisBara.className = "kobar kobar-bara"; lapisBara.append(...bara);
+  cahaya.className = "kobar kobar-cahaya";
+
+  // api kartun (model lidah api), digambar sebagai satu kobaran yang menyatu dengan kartu
+  const api = (() => {
+    const kanvas = document.createElement("canvas"), kanvasSampul = document.createElement("canvas");
+    kanvas.className = "kanvas-api"; kanvasSampul.className = "api-sampul";
+    kanvasSampul.setAttribute("aria-hidden", "true");
+    const ATAS = 96, BAWAH = 22;
+    // bentuk satu lidah api (pangkal di tengah bawah, lebar 1, tinggi 1)
+    const BENTUK = [[58,0],[57,14],[68,28],[84,44],[96,63],[97,77],[87,90],[70,100],[30,100],[13,90],[3,76],[5,61],[17,45],[24,55],[29,37],[45,22]]
+      .map(([x, y]) => [x / 100 - .5, y / 100 - 1]);
+    // lapisan warna dari luar ke dalam: [warna, lebar, tinggi, tebal bingkai ke luar, ke dalam]
+    // semua lidah satu warna digambar bersamaan, jadi melebur tanpa garis pemisah
+    const LAPIS = [["#e52200", 1, 1, 7, 5], ["#ff6a00", .78, .76, 4.5, 3.4], ["#ffb300", .56, .53, 2.5, 2.2], ["#ffe66b", .32, .3, .8, .8]];
+    const acak = (i, a, b) => a + (i * 47 % 100) / 100 * (b - a);   // variasi tetap, tidak berubah-ubah
+    const lidah = (i, x, y, l, t, r) => ({ x, y, l, t, r: r * Math.PI / 180, lama: acak(i + 3, .48, .82), fase: acak(i + 7, 0, 6.28) });
+    const deret = (n, dari, sampai, buat1) => Array.from({ length: n }, (_, i) => buat1(i, dari + (sampai - dari) * (n > 1 ? i / (n - 1) : .5)));
+    let kartu = null, luar = [], sampul = [], kotak = null, jam = 0, mulai = 0, lalu = 0;
+
+    function siapkanKanvas(c, W, H) {
+      const k = Math.min(window.devicePixelRatio || 1, 1), w = Math.round(W * k), h = Math.round(H * k);
+      if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+      c.getContext("2d").setTransform(k, 0, 0, k, 0, 0);
+    }
+    function ukur() {
+      if (!kartu || !kartu.offsetWidth) return false;
+      const lebar = bingkai.offsetWidth;
+      const ruang = Math.round(Math.max(18, Math.min(46, (document.documentElement.clientWidth - lebar) / 2)));
+      const W = lebar + ruang * 2, H = bingkai.offsetHeight + ATAS + BAWAH;
+      Object.assign(kanvas.style, { left: -ruang + "px", top: -ATAS + "px", width: W + "px", height: H + "px" });
+      siapkanKanvas(kanvas, W, H);
+      const x = ruang + wadah.offsetLeft + kartu.offsetLeft, y = ATAS + wadah.offsetTop + kartu.offsetTop;
+      const w = kartu.offsetWidth, h = kartu.offsetHeight;
+      kotak = { x, y, w, h, W, H };
+      const panjang = Math.min(56, ruang * 1.55);
+      const samping = (tepi, arah) => deret(Math.max(2, Math.round((h - 40) / 27)), y + 34, y + h - 8,
+        (i, py) => lidah(i + (arah > 0 ? 11 : 0), tepi, py, acak(i, 28, 38), panjang * acak(i + 2, .74, 1), arah * acak(i + 5, 30, 46)));
+      luar = [
+        // atas: lidah tinggi & pendek berselang-seling
+        ...deret(Math.round(w / 23), x + 14, x + w - 14, (i, px) => lidah(i, px, y + 4, acak(i, 34, 44), i % 2 ? acak(i + 1, 40, 56) : acak(i + 1, 62, 80), (px - x - w / 2) / w * 34)),
+        ...samping(x + 4, -1), ...samping(x + w - 4, 1),
+        // bawah: di dalam ruang kosong kartu, tidak mencapai tulisan
+        ...deret(Math.round(w / 22), x + 14, x + w - 14, (i, px) => lidah(i + 5, px, y + h - 1, acak(i, 30, 42), acak(i + 2, 28, 47), (i % 3 - 1) * 8))
+      ];
+      const s = kartu.querySelector(".sampul"), sw = s.offsetWidth, sh = s.offsetHeight;
+      siapkanKanvas(kanvasSampul, sw, sh);
+      sampul = deret(Math.round(sw / 36), 14, sw - 14, (i, px) => lidah(i + 2, px, sh + 2, acak(i, 34, 48), acak(i + 3, 46, 78), (px - sw / 2) / sw * 30));
+      return true;
+    }
+    function jalurLidah(g, d, waktu, kl, kt, nyala) {
+      // gerak lidah api: memendek, menjulang, lalu melenggok
+      const u = (1 - Math.cos(waktu * Math.PI / d.lama + d.fase)) / 2, a = u < .5 ? u * 2 : u * 2 - 1;
+      const campur = (p, q) => p + (q - p) * a;
+      const sx = u < .5 ? campur(1, .88) : campur(.88, 1.08), sy = u < .5 ? campur(.82, 1.16) : campur(1.16, .96);
+      const miring = (u < .5 ? campur(-8, 4) : campur(4, 9)) * Math.PI / 180;
+      g.save();
+      g.translate(d.x, d.y); g.rotate(d.r); g.scale(sx, sy * nyala); g.transform(1, 0, Math.tan(miring), 1, 0, 0);
+      BENTUK.forEach(([px, py], i) => g[i ? "lineTo" : "moveTo"](px * d.l * kl, py * d.t * kt));
+      g.closePath();
+      g.restore();
+    }
+    function persegiBulat(g, x, y, w, h, r) {
+      g.moveTo(x + r, y);
+      g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+      g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r);
+      g.closePath();
+    }
+    function lukis(waktu, nyala) {
+      const g = kanvas.getContext("2d"), s = kanvasSampul.getContext("2d"), { x, y, w, h, W, H } = kotak;
+      g.clearRect(0, 0, W, H);
+      s.clearRect(0, 0, kanvasSampul.width, kanvasSampul.height);
+      LAPIS.forEach(([warna, kl, kt, keluar, kedalam]) => {
+        // bingkai api yang menyambung seluruh lidah menjadi satu dengan tepi kartu
+        g.beginPath();
+        persegiBulat(g, x - keluar, y - keluar, w + keluar * 2, h + keluar * 2, 24 + keluar);
+        persegiBulat(g, x + kedalam, y + kedalam, w - kedalam * 2, h - kedalam * 2, 24 - kedalam);
+        g.fillStyle = warna; g.globalAlpha = nyala; g.fill("evenodd"); g.globalAlpha = 1;
+        // semua lidah sewarna dikumpulkan dulu lalu diwarnai sekali: menyatu dan lebih ringan
+        [[g, luar], [s, sampul]].forEach(([c, daftar]) => {
+          c.beginPath();
+          daftar.forEach(d => jalurLidah(c, d, waktu, kl, kt, nyala));
+          c.fillStyle = warna; c.fill();
+        });
+      });
+    }
+    function putar(t) {
+      jam = requestAnimationFrame(putar);
+      if (t - lalu < 41) return;   // cukup ±24 gambar per detik agar hemat baterai
+      lalu = t;
+      if (!mulai) mulai = t;
+      const detik = (t - mulai) / 1000, n = Math.min(1, Math.max(0, (detik - .1) / .6));
+      lukis(detik, 1 - Math.pow(1 - n, 3));
+    }
+    const pengukur = "ResizeObserver" in window ? new ResizeObserver(() => { if (ukur() && !jam) lukis(.3, 1); }) : null;
+    function padam() {
+      cancelAnimationFrame(jam); jam = 0; kartu = null;
+      if (pengukur) pengukur.disconnect();
+      kanvas.getContext("2d").clearRect(0, 0, kanvas.width, kanvas.height);
+      kanvasSampul.remove();
+    }
+    function bakar(el, bergerak) {
+      kartu = el;
+      el.querySelector(".sampul").prepend(kanvasSampul);   // di belakang foto, label, dan ikon hobi
+      if (!ukur()) return;
+      if (pengukur) pengukur.observe(el);
+      if (bergerak) { mulai = 0; lalu = 0; lukis(0, 0); jam = requestAnimationFrame(putar); }
+      else lukis(.3, 1);
+    }
+    return { kanvas, bakar, padam };
+  })();
+  api.kanvas.setAttribute("aria-hidden", "true");
+  bingkai.prepend(cahaya);
+  bingkai.append(api.kanvas, lapisBara);
+
   function buka(kartu) {
     const salinan = kartu.cloneNode(true);
     salinan.classList.remove("halus", "tunggu", "jeda");
     ["style", "tabindex", "role", "aria-label", "aria-haspopup", "id"].forEach(a => salinan.removeAttribute(a));
+    const berapi = kartu.dataset.api === "ya";   // hanya kartu yang dibuka lewat "Marlong"
+    delete kartu.dataset.api;
+    delete salinan.dataset.api;
+    dialog.classList.toggle("berapi", berapi);
+    api.padam();
     wadah.replaceChildren(salinan);
     dialog.setAttribute("aria-label", "Biodata " + kartu.querySelector("h3").textContent);
     document.documentElement.classList.add("terkunci");
     dialog.showModal();
     dialog.scrollTop = 0;
+    if (berapi) api.bakar(salinan, !matchMedia("(prefers-reduced-motion: reduce)").matches);
     document.dispatchEvent(new Event("biodata-dibuka"));
     hentikan();
     if (!gerak()) return;
@@ -351,6 +490,7 @@ addEventListener("scroll", () => {
   dialog.addEventListener("close", () => {
     menutup = false;
     hentikan();
+    api.padam();
     document.documentElement.classList.remove("terkunci");
   });
   dialog.addEventListener("cancel", e => { e.preventDefault(); tutup(); }); // tombol Esc
@@ -839,8 +979,87 @@ document.getElementById("marlong").addEventListener("click", () => {
   const cari = () => [...document.querySelectorAll("#grid .kartu")].find(k => k.querySelector("h3").textContent === "Prisman Warasi");
   // kalau kartunya tersembunyi karena pencarian, tampilkan lagi semua siswa
   if (!cari()) { document.getElementById("cari").value = ""; tampilkan(); }
-  cari().click();
+  const kartu = cari();
+  kartu.dataset.api = "ya";   // versi Marlong: kartu yang terbakar
+  kartu.click();
 });
+</script>
+<script>
+// ===== TOMBOL ORBIT: BUKA / TUTUP BIODATA SISWA =====
+(function () {
+  const tombol = document.getElementById("buka-biodata"), isi = document.getElementById("isi-biodata"), panggung = document.getElementById("panggung");
+  const teks = document.getElementById("teks-biodata");
+  const gerak = () => !!Element.prototype.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let sibuk = false;
+
+  // 6 kartu mini yang berputar mengelilingi logo
+  siswa.slice(0, 6).forEach((s, i) => {
+    const kartu = buat("span", "", "satelit");
+    kartu.style.setProperty("--i", i);
+    let wajah;
+    if (s.foto) { wajah = buat("img"); wajah.src = s.foto; wajah.alt = ""; }
+    else wajah = buat("b", String(i + 1).padStart(2, "0"));
+    kartu.append(wajah, buat("u"), buat("u"));
+    panggung.append(kartu);
+  });
+
+  function status(buka) {
+    tombol.setAttribute("aria-expanded", String(buka));
+    tombol.classList.toggle("terbuka", buka);
+    teks.textContent = buka ? "Tutup Biodata Siswa" : "Buka Biodata Siswa";
+  }
+
+  // jarak dari logo ke tengah tiap kartu yang akan terlihat di layar
+  function dariPusat() {
+    const p = panggung.getBoundingClientRect();
+    const x = p.left + p.width / 2, y = p.top + p.height / 2;
+    return [...document.querySelectorAll("#grid .kartu")]
+      .map(el => ({ el, r: el.getBoundingClientRect() }))
+      .filter(k => k.r.top < innerHeight && k.r.bottom > 0)
+      .map(k => ({ el: k.el, awal: `translate3d(${x - k.r.left - k.r.width / 2}px, ${y - k.r.top - k.r.height / 2}px, 0) scale(.15)` }));
+  }
+  const DIAM = "translate3d(0, 0, 0) scale(1)";
+  const duaFrame = () => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)));
+  // judul kecil & kolom cari: cukup dipudarkan (jauh lebih ringan daripada memudarkan seluruh daftar)
+  const kepalaDaftar = () => [isi.querySelector(".catatan"), document.getElementById("cari")];
+
+  tombol.addEventListener("click", async () => {
+    if (sibuk) return;
+    const buka = isi.hidden;
+    status(buka);
+    if (!gerak()) { isi.hidden = !buka; return; }
+    sibuk = true;
+    panggung.querySelector(".pusat").animate([{ scale: 1 }, { scale: 1.25, offset: .4 }, { scale: 1 }], { duration: 420, easing: "ease-out" });
+    if (buka) isi.classList.add("bergerak");   // saat membuka, hiasan di dalam kartu diistirahatkan dulu
+    let jalan;
+    if (buka) {
+      // siapkan dulu daftar dalam keadaan nyaris tak terlihat, baru mulai bergerak
+      isi.style.opacity = ".01";
+      isi.hidden = false;
+      await duaFrame();
+      // kartu "terbang" keluar dari logo; sisanya sudah di tempatnya
+      jalan = dariPusat().map((k, i) => k.el.animate([{ transform: k.awal, opacity: 0 }, { transform: DIAM, opacity: 1 }],
+        { duration: 520, delay: i * 55, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" }));
+      kepalaDaftar().forEach(el => jalan.push(el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, fill: "backwards" })));
+      isi.style.opacity = "";
+    } else {
+      await duaFrame();
+      jalan = dariPusat().map((k, i) => k.el.animate([{ transform: DIAM, opacity: 1 }, { transform: k.awal, opacity: 0 }],
+        { duration: 340, delay: i * 35, easing: "cubic-bezier(.4,0,.7,1)", fill: "forwards" }));
+      kepalaDaftar().forEach(el => jalan.push(el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: "forwards" })));
+    }
+    await Promise.all(jalan.map(a => a.finished.catch(() => {})));
+    if (!buka) {
+      isi.hidden = true;
+      jalan.forEach(a => a.cancel());
+      // bagian bawah web naik dengan halus, tidak tiba-tiba melompat
+      document.querySelector("footer").animate([{ opacity: 0, transform: "translate3d(0, 48px, 0)" }, { opacity: 1, transform: "translate3d(0, 0, 0)" }],
+        { duration: 380, easing: "cubic-bezier(.22,1,.36,1)" });
+    }
+    isi.classList.remove("bergerak");
+    sibuk = false;
+  });
+})();
 </script>
 <button type="button" id="ke-atas" aria-label="Kembali ke atas" title="Kembali ke atas">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
