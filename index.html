@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kelas 12 - Sisingamangaraja</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="style.css?v=d4d14e75">
+<link rel="stylesheet" href="style.css?v=b4f3fa9b">
 </head>
 <body>
 <header>
@@ -394,7 +394,7 @@ addEventListener("scroll", () => {
   const $ = id => document.getElementById(id);
   const tombol = $("buka-memory"), isi = $("isi-memory"), galeri = $("galeri");
   const tenang = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let kategori = "semua", daftar = KENANGAN, posisi = 0, jam = null, awalX = null;
+  let kategori = "semua", daftar = KENANGAN, posisi = 0, jam = null;
 
   function susun() {
     daftar = KENANGAN.filter(k => kategori === "semua" || k[1] === kategori);
@@ -519,15 +519,66 @@ addEventListener("scroll", () => {
   document.body.append(d);
   const gambar = d.querySelector("img"), teks = d.querySelector("figcaption"), tPutar = d.querySelector(".p-putar");
 
+  const simpanan = new Map();   // foto yang sudah / sedang diunduh
+  function unduh(src) {
+    let f = simpanan.get(src);
+    if (!f) {
+      f = new Image(); f.decoding = "async";
+      f.addEventListener("error", () => simpanan.delete(src));
+      f.src = src; simpanan.set(src, f);
+    }
+    return f;
+  }
+  const siap = f => f.complete && f.naturalWidth > 0;
+
+  // ukuran tampil dihitung dari rasio foto, agar foto kecil & besar sama ukurannya
+  function paskan() {
+    const w = gambar.naturalWidth, h = gambar.naturalHeight;
+    if (!w) return;
+    const skala = Math.min((d.querySelector("figure").clientWidth - 12) / w, Math.max(120, innerHeight - 230) / h);
+    gambar.style.width = w * skala + "px"; gambar.style.height = h * skala + "px";
+  }
+
   function tampil(i) {
     posisi = (i + daftar.length) % daftar.length;
-    const k = daftar[posisi];
-    gambar.src = berkas(k[0]); gambar.alt = "Foto kenangan " + k[0];
+    const nomor = daftar[posisi][0], besar = unduh(berkas(nomor));
+    if (siap(besar)) gambar.src = besar.src;
+    else {
+      gambar.src = berkas(nomor, true);   // versi ringan langsung tampil
+      besar.addEventListener("load", () => { if (daftar[posisi][0] === nomor) gambar.src = besar.src; }, { once: true });
+    }
+    gambar.alt = "Foto kenangan " + nomor;
+    gambar.dataset.foto = nomor + "-" + Date.now();
     teks.textContent = (posisi + 1) + " / " + daftar.length;
-    gambar.classList.remove("masuk"); void gambar.offsetWidth; gambar.classList.add("masuk");
+    // siapkan foto sebelum & sesudahnya
+    [1, -1].forEach(a => {
+      const t = daftar[(posisi + a + daftar.length) % daftar.length][0];
+      unduh(berkas(t, true)); unduh(berkas(t));
+    });
+  }
+  gambar.addEventListener("load", paskan);
+  addEventListener("resize", () => { if (d.open) paskan(); });
+
+  // pindah foto: yang lama meluncur keluar, yang baru masuk bersamaan (tidak saling menunggu)
+  function pindah(arah) {
+    const wadah = gambar.parentElement;
+    if (!gerak) { wadah.style.transform = ""; return tampil(posisi + arah); }
+    const r = gambar.getBoundingClientRect(), lebar = innerWidth;
+    d.querySelectorAll(".p-bayang").forEach(x => x.remove());
+    const bayang = new Image();
+    bayang.src = gambar.src; bayang.alt = ""; bayang.className = "p-bayang";
+    Object.assign(bayang.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
+    d.append(bayang);
+    bayang.animate([{ transform: "none", opacity: 1 }, { transform: `translateX(${-arah * lebar}px) rotate(${-arah * 8}deg)`, opacity: .2 }],
+      { duration: 280, easing: "cubic-bezier(.3,.6,.4,1)", fill: "forwards" }).onfinish = () => bayang.remove();
+    wadah.getAnimations().filter(x => !x.animationName).forEach(x => x.cancel());
+    wadah.style.transform = "";
+    tampil(posisi + arah);
+    wadah.animate([{ transform: `translateX(${arah * lebar * .6}px) scale(.92)`, opacity: .3 }, { transform: "none", opacity: 1 }],
+      { duration: 300, easing: "cubic-bezier(.22,1,.36,1)" });
   }
   function berhenti() { clearInterval(jam); jam = null; tPutar.textContent = "▶ Putar"; d.classList.remove("memutar"); }
-  function putar() { berhenti(); jam = setInterval(() => tampil(posisi + 1), 3500); tPutar.textContent = "❚❚ Jeda"; d.classList.add("memutar"); }
+  function putar() { berhenti(); jam = setInterval(() => pindah(1), 3500); tPutar.textContent = "❚❚ Jeda"; d.classList.add("memutar"); }
   function menujuKecil() {
     const kecil = galeri.children[posisi], r = kecil && kecil.getBoundingClientRect();
     if (!r || r.bottom < 0 || r.top > innerHeight) return "scale(.5)";
@@ -537,8 +588,9 @@ addEventListener("scroll", () => {
   let menutup = false;
   function lihat(i) {
     tampil(i); document.documentElement.classList.add("terkunci"); d.showModal();
+    gambar.parentElement.style.transform = "";
+    paskan();
     if (!gerak) return;
-    gambar.classList.remove("masuk");
     d.querySelector("figure").animate([{ transform: menujuKecil() + " rotate(-12deg)", opacity: 0 }, { opacity: 1, offset: .3 }, { transform: "none", opacity: 1 }],
       { duration: 550, easing: "cubic-bezier(.3,1.3,.5,1)" });
   }
@@ -553,7 +605,7 @@ addEventListener("scroll", () => {
     d.close(); a.cancel(); b.cancel();
     menutup = false;
   }
-  function geser(arah) { berhenti(); tampil(posisi + arah); }
+  function geser(arah) { berhenti(); pindah(arah); }
 
   d.querySelector(".p-mundur").addEventListener("click", () => geser(-1));
   d.querySelector(".p-maju").addEventListener("click", () => geser(1));
@@ -563,11 +615,42 @@ addEventListener("scroll", () => {
   d.addEventListener("click", e => { if (e.target === d) tutupFoto(); });
   d.addEventListener("close", () => { berhenti(); document.documentElement.classList.remove("terkunci"); });
   d.addEventListener("keydown", e => { if (e.key === "ArrowLeft") geser(-1); if (e.key === "ArrowRight") geser(1); });
-  gambar.addEventListener("touchstart", e => awalX = e.touches[0].clientX, { passive: true });
-  gambar.addEventListener("touchend", e => {
-    const jarak = e.changedTouches[0].clientX - awalX;
-    if (Math.abs(jarak) > 40) geser(jarak < 0 ? 1 : -1);
-  }, { passive: true });
+  // ---- geser dengan jari / mouse: foto mengikuti gerakan ----
+  const area = d.querySelector("figure");
+  let tarik = null;
+  gambar.draggable = false;
+  function lepas(e, batal) {
+    if (!tarik || e.pointerId !== tarik.id) return;
+    const { x, jejak } = tarik, wadah = gambar.parentElement;
+    tarik = null;
+    const jarak = e.clientX - x, awal = jejak[0], ujung = jejak[jejak.length - 1];
+    // kecepatan (piksel per milidetik); nol kalau jari sempat diam sebelum diangkat
+    const laju = e.timeStamp - ujung.t > 90 ? 0 : (ujung.x - awal.x) / Math.max(1, ujung.t - awal.t);
+    const jauh = Math.abs(jarak) > Math.min(80, innerWidth * .18);
+    const cepat = Math.abs(laju) > .35 && Math.abs(jarak) > 20 && Math.sign(laju) === Math.sign(jarak);
+    if (!batal && (jauh || cepat)) return geser(jarak < 0 ? 1 : -1);
+    // belum cukup jauh: kembali ke tengah
+    const dari = wadah.style.transform;
+    wadah.style.transform = "";
+    if (gerak && dari) wadah.animate([{ transform: dari }, { transform: "none" }], { duration: 320, easing: "cubic-bezier(.3,1.5,.5,1)" });
+  }
+  area.addEventListener("pointerdown", e => {
+    if (!e.isPrimary) { if (tarik) lepas({ pointerId: tarik.id, clientX: tarik.x, timeStamp: e.timeStamp }, true); return; }
+    if (e.button !== 0) return;
+    berhenti();
+    tarik = { id: e.pointerId, x: e.clientX, jejak: [{ x: e.clientX, t: e.timeStamp }] };
+    try { area.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  area.addEventListener("pointermove", e => {
+    if (!tarik || e.pointerId !== tarik.id) return;
+    const jarak = e.clientX - tarik.x;
+    tarik.jejak.push({ x: e.clientX, t: e.timeStamp });
+    // simpan gerakan ~100 ms terakhir untuk menghitung kecepatan
+    while (tarik.jejak.length > 2 && e.timeStamp - tarik.jejak[0].t > 100) tarik.jejak.shift();
+    gambar.parentElement.style.transform = `translateX(${jarak}px) rotate(${jarak * .02}deg)`;
+  });
+  area.addEventListener("pointerup", e => lepas(e));
+  area.addEventListener("pointercancel", e => lepas(e, true));
   $("putar-memory").addEventListener("click", () => { lihat(0); if (!tenang) putar(); });
 })();
 </script>
@@ -638,7 +721,7 @@ addEventListener("scroll", () => {
       if (!tenang && s.animate) s.animate([{ scale: 0, rotate: "-90deg" }, { scale: 1.35, rotate: "15deg", offset: .65 }, { scale: 1, rotate: "0deg" }],
         { duration: 650, delay: 120 + i * 90, easing: "ease-out", fill: "backwards" });
     });
-  }).observe(gambar, { attributes: true, attributeFilter: ["src"] });
+  }).observe(gambar, { attributes: true, attributeFilter: ["data-foto"] });
 })();
 </script>
 <script>

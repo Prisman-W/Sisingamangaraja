@@ -409,3 +409,11 @@ button.api:focus-visible{outline:2px dashed #fff;outline-offset:6px;border-radiu
 @keyframes naik{0%,100%{translate:0 2px}50%{translate:0 -4px}}
 /* ruang di bawah agar tombol tidak menutupi teks footer di layar sempit */
 @media (max-width:760px){footer .kredit{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}}
+
+/* ===== GESER FOTO LAYAR PENUH ===== */
+.penampil{overflow:hidden;overscroll-behavior:contain}
+.penampil figure{touch-action:pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab}
+.penampil figure:active{cursor:grabbing}
+.penampil figure img{-webkit-user-drag:none;-webkit-touch-callout:none;pointer-events:none}
+.penampil .bingkai-foto{will-change:transform}
+.penampil img.p-bayang{position:fixed;max-width:none;max-height:none;margin:0;pointer-events:none;z-index:1}
