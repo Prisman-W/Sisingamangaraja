@@ -584,7 +584,7 @@ h2 .pita-ulos,.pahlawan h2 .pita-ulos{left:0;right:0;width:auto;margin-left:0}
 /* hiasan di dalam kartu istirahat selama transisi buka/tutup */
 #isi-biodata.bergerak *,#isi-biodata.bergerak *::before,#isi-biodata.bergerak *::after{animation:none!important}
 
-/* ===== KARTU MARLONG TERBAKAR ===== */
+/* ===== KARTU MARLONG BERLAVA ===== */
 .fokus{overflow-x:hidden}
 .kobar{display:none;position:absolute;inset:6px;pointer-events:none}
 .fokus.berapi .kobar{display:block}
@@ -594,14 +594,30 @@ h2 .pita-ulos,.pahlawan h2 .pita-ulos{left:0;right:0;width:auto;margin-left:0}
 .fokus.berapi .fokus-bingkai{width:min(420px,calc(100% - 22px))}
 .fokus .fokus-isi{position:relative;z-index:1}
 .fokus .tutup{z-index:5}
-.kobar-cahaya{z-index:0;border-radius:26px;box-shadow:0 0 28px 12px #ff5a00a6,0 -22px 60px 18px #ff3d0066}
+.kobar-cahaya{z-index:0;border-radius:26px;box-shadow:0 0 26px 10px #ff4a00a6,0 22px 56px 16px #d1260080}
 /* percikan bara beterbangan */
 .kobar-bara{z-index:3}
 .kobar-bara b{position:absolute;left:var(--x);top:var(--y);width:5px;height:5px;border-radius:50%;background:#ffe066;box-shadow:0 0 6px 2px #ff6a00;opacity:0;animation:bara-naik var(--w) ease-out var(--d) infinite}
 @keyframes bara-naik{0%{opacity:0;transform:translate3d(0,0,0) scale(1)}15%{opacity:1}100%{opacity:0;transform:translate3d(var(--g),-110px,0) scale(.3)}}
 /* badan kartu: bagian atas membara, bawah diberi ruang kosong untuk api */
 .fokus.berapi .kartu{position:relative;box-shadow:0 0 22px 4px #ff6a0099}
-.fokus.berapi .kartu .sampul{background-color:#8a1800;background-image:linear-gradient(#4a0b00,#a82400 55%,#ea5a00)}
+/* latar gelapnya digambar di kanvas agar tepi bawahnya meleleh, bukan garis lurus */
+.fokus.berapi .kartu .sampul{background:none}
 .fokus.berapi .kartu .isi{padding-bottom:68px}
 /* api di bagian atas kartu, di belakang foto & label */
 .api-sampul{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;max-width:none}
+/* label tetap di atas lava */
+.fokus.berapi .kartu .sampul>:is(.nomor,.label-kelas){position:relative;z-index:1}
+.fokus.berapi .kartu .sampul>.label-kelas{background:#3a1305}
+
+/* ===== MENU BAGIAN WEB DI AWAL ===== */
+header .menu-awal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:420px;margin:22px auto 0}
+header .menu-awal>a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;margin:0;padding:8px 10px;border-radius:14px;font-weight:700;font-size:.95rem;line-height:1.25;text-align:center;text-decoration:none;text-shadow:none}
+header .menu-awal .tombol-menu{background:#24100ab3;border:2px solid #ffffffd9;color:#fff;transition:scale .2s}
+header .menu-awal .tombol-menu:active{scale:.96}
+header .menu-awal>a:focus-visible{outline:3px solid var(--emas-ulos);outline-offset:2px}
+@media (max-width:360px){header .menu-awal{gap:8px}header .menu-awal>a{font-size:.86rem;padding:8px 6px}}
+/* tombol utama dan Instagram selebar dua kolom */
+header .menu-awal>.tombol,header .menu-awal>.tombol-ig{grid-column:1/-1}
+/* tujuan tombol tidak menempel ke tepi atas layar */
+#pahlawan,#wali-kelas,#struktur,#memory,#siswa{scroll-margin-top:18px}
