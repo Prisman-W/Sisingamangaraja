@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kelas 12 - Sisingamangaraja</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="style.css?v=b4f3fa9b">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap">
+<link rel="stylesheet" href="style.css?v=15ae4137">
 </head>
 <body>
 <header>
@@ -23,7 +23,7 @@
 </header>
 <main class="wadah" id="siswa">
   <section class="pahlawan" aria-labelledby="judul-pahlawan">
-    <h2 id="judul-pahlawan">Sang Pahlawan</h2>
+    <h2 id="judul-pahlawan">Sang Pahlawan<span class="pita-ulos" aria-hidden="true"></span></h2>
     <p>Sisingamangaraja XII adalah pemimpin dari Tanah Batak yang berjuang melawan penjajahan Belanda.</p>
     <ul class="jejak">
       <li><strong>1845</strong>Lahir di Bakkara, Tapanuli.</li>
@@ -32,21 +32,21 @@
     </ul>
   </section>
   <section class="guru" aria-labelledby="judul-guru">
-    <h2 id="judul-guru">Wali Kelas</h2>
+    <h2 id="judul-guru">Wali Kelas<span class="pita-ulos" aria-hidden="true"></span></h2>
     <article class="kartu-guru" id="guru"></article>
   </section>
   <section class="struktur" id="struktur" aria-labelledby="judul-struktur">
-    <h2 id="judul-struktur">Struktur Kelas</h2>
+    <h2 id="judul-struktur">Struktur Kelas<span class="pita-ulos" aria-hidden="true"></span></h2>
     <p class="catatan">Susunan pengurus Kelas 12 - Sisingamangaraja.</p>
     <div class="bagan" id="bagan"></div>
   </section>
-  <h2>Biodata Siswa</h2>
-  <p class="catatan">34 siswa. Slot bernomor belum diisi.</p>
+  <h2>Biodata Siswa<span class="pita-ulos" aria-hidden="true"></span></h2>
+  <p class="catatan">34 siswa. Ketuk kartu untuk melihat biodata. Kartu kecil belum diisi.</p>
   <input type="search" id="cari" placeholder="Cari nama, hobi, atau cita-cita" aria-label="Cari siswa">
   <div class="grid" id="grid"></div>
   <p id="kosong" aria-live="polite"></p>
   <section class="memori" id="memory" aria-labelledby="judul-memory">
-    <h2 id="judul-memory">Memory</h2>
+    <h2 id="judul-memory">Memory<span class="pita-ulos" aria-hidden="true"></span></h2>
     <p class="catatan">Cerita Sisingamangaraja yang tersimpan dalam foto.</p>
     <button type="button" class="album" id="buka-memory" aria-expanded="false" aria-controls="isi-memory">
       <span class="tumpukan" aria-hidden="true"><i></i><i></i><i><b>★</b></i></span>
@@ -74,7 +74,7 @@
         <span class="ig-akun">@squad_.lionking</span>
         <small>Ikuti keseruan kami di Instagram</small>
       </span>
-      <span class="ig-tombol">Kunjungi Profil <b aria-hidden="true">→</b></span>
+      <span class="ig-tombol">Kunjungi Profil</span>
     </a>
   </section>
 </main>
@@ -301,10 +301,17 @@ addEventListener("scroll", () => {
   const dialog = document.createElement("dialog");
   if (typeof dialog.showModal !== "function") return;
   dialog.className = "fokus";
-  dialog.innerHTML = '<div class="fokus-bingkai"><button type="button" class="tutup" aria-label="Tutup biodata">✕</button><div class="fokus-isi"></div></div>';
+  dialog.innerHTML = '<div class="fokus-latar"></div><div class="fokus-bingkai"><button type="button" class="tutup" aria-label="Tutup biodata">✕</button><div class="fokus-isi"></div></div>';
   document.body.append(dialog);
   const wadah = dialog.querySelector(".fokus-isi");
   let menutup = false;
+
+  // ---- animasi ringan: hanya opacity & transform, tanpa filter buram (penyebab kedip di HP) ----
+  const bingkai = dialog.querySelector(".fokus-bingkai"), latar = dialog.querySelector(".fokus-latar");
+  const gerak = () => !!Element.prototype.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const KECIL = { transform: "translate3d(0, 28px, 0) scale(.9)", opacity: 0 }, PENUH = { transform: "translate3d(0, 0, 0) scale(1)", opacity: 1 };
+  let jalan = [];
+  const hentikan = () => { jalan.forEach(a => a.cancel()); jalan = []; };
 
   function buka(kartu) {
     const salinan = kartu.cloneNode(true);
@@ -315,23 +322,37 @@ addEventListener("scroll", () => {
     document.documentElement.classList.add("terkunci");
     dialog.showModal();
     dialog.scrollTop = 0;
+    document.dispatchEvent(new Event("biodata-dibuka"));
+    hentikan();
+    if (!gerak()) return;
+    jalan = [
+      latar.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease-out", fill: "backwards" }),
+      bingkai.animate([KECIL, PENUH], { duration: 380, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" })
+    ];
   }
 
-  function tutup() {
-    if (menutup) return;
+  async function tutup() {
+    if (menutup || !dialog.open) return;
     menutup = true;
-    dialog.classList.add("keluar");
-    setTimeout(() => { dialog.close(); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 220);
+    if (gerak()) {
+      hentikan();
+      jalan = [
+        bingkai.animate([PENUH, KECIL], { duration: 220, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" }),
+        latar.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: "ease-in", fill: "forwards" })
+      ];
+      await Promise.all(jalan.map(a => a.finished.catch(() => {})));
+    }
+    dialog.close();
   }
 
   dialog.addEventListener("close", () => {
     menutup = false;
-    dialog.classList.remove("keluar");
+    hentikan();
     document.documentElement.classList.remove("terkunci");
   });
   dialog.addEventListener("cancel", e => { e.preventDefault(); tutup(); }); // tombol Esc
   dialog.addEventListener("click", e => {
-    if (e.target === dialog || e.target.closest(".tutup")) tutup();
+    if (e.target === dialog || e.target === latar || e.target.closest(".tutup")) tutup();
   });
 
   // buat kartu bisa diklik dan dipilih lewat keyboard (termasuk kartu hasil pencarian)
@@ -440,28 +461,55 @@ addEventListener("scroll", () => {
     $("teks-album").textContent = buka ? "Tutup Memory" : "Buka Memory";
   }
 
+  // siapkan (unduh & dekode) foto kecil sebelum album diketuk, agar tidak macet saat dibuka
+  const dekode = img => img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+  if ("IntersectionObserver" in window) {
+    const dekat = new IntersectionObserver(d => {
+      if (!d[0].isIntersecting) return;
+      dekat.disconnect();
+      KENANGAN.reduce((antre, k) => antre.then(() => dekode(unduh(berkas(k[0], true)))), Promise.resolve());
+    }, { rootMargin: "1200px" });
+    dekat.observe(tombol);
+  }
+  const duaFrame = () => new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)));
+  // bagian di bawah album digeser dengan transform (ringan), bukan dengan mengubah tinggi tiap frame
+  function geserBawah(dari) {
+    const bawah = [];
+    for (let el = isi.closest(".memori").nextElementSibling; el; el = el.nextElementSibling) bawah.push(el);
+    bawah.push(document.querySelector("footer"));
+    const jarak = Math.sign(dari) * Math.min(Math.abs(dari), innerHeight);
+    bawah.forEach(el => el.animate([{ transform: `translate3d(0, ${jarak}px, 0)` }, { transform: "translate3d(0, 0, 0)" }],
+      { duration: 420, easing: "cubic-bezier(.22,1,.36,1)" }));
+  }
+
   async function bukaAlbum() {
-    isi.hidden = false;
     status(true);
+    if (!gerak) { isi.hidden = false; susun(); return; }
+    sibuk = true;
+    denyut(.16); gelombang(false);
+    await duaFrame();   // biarkan animasi tombol mulai dulu
+    isi.hidden = false;
     susun();   // foto baru dimuat setelah album dibuka
-    if (!gerak) return;
+    await Promise.race([Promise.all([...galeri.querySelectorAll("img")].slice(0, 4).map(dekode)), new Promise(ok => setTimeout(ok, 250))]);
+    await duaFrame();
     const tinggi = isi.offsetHeight, atas = tombol.getBoundingClientRect().top;
-    denyut(.18); gelombang(false);
-    isi.animate([{ height: "0px" }, { height: tinggi + "px" }], { duration: 500, easing: "cubic-bezier(.22,1,.36,1)" });
-    isi.querySelector(".alat").animate([{ opacity: 0, transform: "translateY(-24px) scale(.8)" }, { opacity: 1, transform: "none" }],
-      { duration: 500, delay: 150, easing: "cubic-bezier(.3,1.5,.5,1)", fill: "backwards" });
     // foto yang akan terlihat "dilempar" keluar dari album; sisanya muncul saat di-scroll
     const batas = tombol.getBoundingClientRect().top + innerHeight;
-    [...galeri.children].filter(p => p.getBoundingClientRect().top < batas).forEach((p, i) => {
-      const asal = keAlbum(p), arah = i % 2 ? 1 : -1;
+    const terlempar = [...galeri.children].filter(p => p.getBoundingClientRect().top < batas).map(p => [p, keAlbum(p)]);
+    geserBawah(-tinggi);
+    isi.querySelector(".alat").animate([{ opacity: 0, transform: "translateY(-20px) scale(.9)" }, { opacity: 1, transform: "none" }],
+      { duration: 360, delay: 80, easing: "cubic-bezier(.3,1.4,.5,1)", fill: "backwards" });
+    terlempar.forEach(([p, asal], i) => {
+      const arah = i % 2 ? 1 : -1;
       p.classList.add("hadir", "dilempar");
       p.animate([
-        { transform: `${asal} scale(.15) rotate(${arah * 220}deg)`, opacity: 0 },
+        { transform: `${asal} scale(.2) rotate(${arah * 120}deg)`, opacity: 0 },
         { opacity: 1, offset: .25 },
-        { transform: `translate(${arah * 18}px, -26px) scale(1.12) rotate(${arah * -9}deg)`, opacity: 1, offset: .72 },
+        { transform: `translate(${arah * 8}px, -14px) scale(1.06) rotate(${arah * -5}deg)`, opacity: 1, offset: .75 },
         { transform: "none", opacity: 1 }
-      ], { duration: 850, delay: 140 + i * 85, easing: "cubic-bezier(.25,.8,.3,1)", fill: "backwards" });
+      ], { duration: 620, delay: 60 + i * 60, easing: "cubic-bezier(.25,.8,.3,1)", fill: "backwards" });
     });
+    sibuk = false;
     // geser layar agar foto yang keluar terlihat
     if (atas > innerHeight * .15) tombol.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -472,28 +520,24 @@ addEventListener("scroll", () => {
     sibuk = true; isi.inert = true;
     const semua = [...galeri.children];
     const terlihat = semua.filter(p => { const r = p.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
-    const jeda = Math.min(70, 450 / (terlihat.length || 1));
-    const jalan = semua.map(p => {
-      const i = terlihat.indexOf(p);
-      if (i < 0) return p.animate([{ opacity: 0 }, { opacity: 0 }], { duration: 1, fill: "forwards" });
-      const arah = i % 2 ? 1 : -1;
-      return p.animate([
-        { transform: "none", opacity: 1 },
-        { transform: `translateY(16px) scale(1.08) rotate(${arah * 7}deg)`, opacity: 1, offset: .22 },
-        { opacity: .9, offset: .78 },
-        { transform: `${keAlbum(p)} scale(.12) rotate(${arah * -240}deg)`, opacity: 0 }
-      ], { duration: 650, delay: (terlihat.length - 1 - i) * jeda, easing: "cubic-bezier(.5,0,.75,.4)", fill: "forwards" });
-    });
-    jalan.push(isi.querySelector(".alat").animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-24px) scale(.8)" }],
-      { duration: 350, fill: "forwards" }));
+    const tujuan = terlihat.map(keAlbum);
+    semua.forEach(p => { if (!terlihat.includes(p)) p.style.visibility = "hidden"; });
+    const jeda = Math.min(45, 270 / (terlihat.length || 1));
+    const jalan = terlihat.map((p, i) => p.animate([
+      { transform: "none", opacity: 1 },
+      { opacity: .9, offset: .7 },
+      { transform: `${tujuan[i]} scale(.15) rotate(${i % 2 ? -140 : 140}deg)`, opacity: 0 }
+    ], { duration: 420, delay: (terlihat.length - 1 - i) * jeda, easing: "cubic-bezier(.5,0,.75,.4)", fill: "forwards" }));
+    jalan.push(isi.querySelector(".alat").animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-20px) scale(.9)" }],
+      { duration: 280, fill: "forwards" }));
     await Promise.all(jalan.map(tunggu));
-    denyut(.22); gelombang(true);
-    isi.style.overflow = "hidden";
-    const lipat = isi.animate([{ height: isi.offsetHeight + "px" }, { height: "0px" }], { duration: 420, easing: "cubic-bezier(.65,0,.35,1)", fill: "forwards" });
-    await tunggu(lipat);
-    isi.hidden = true; isi.inert = false; isi.style.overflow = "";
-    jalan.concat(lipat).forEach(a => a.cancel());
-    galeri.replaceChildren();
+    const penanda = document.querySelector(".sosmed") || document.querySelector("footer");
+    const sebelum = penanda.getBoundingClientRect().top;
+    isi.hidden = true; isi.inert = false;
+    geserBawah(sebelum - penanda.getBoundingClientRect().top);
+    denyut(.18); gelombang(true);
+    jalan.forEach(a => a.cancel());
+    setTimeout(() => { if (isi.hidden) galeri.replaceChildren(); }, 1200);   // dikosongkan setelah animasi selesai
     sibuk = false;
   }
 
@@ -703,7 +747,7 @@ addEventListener("scroll", () => {
   album.addEventListener("click", () => {
     if (album.getAttribute("aria-expanded") !== "true") return;
     const k = album.querySelector(".tumpukan").getBoundingClientRect();
-    pesta(k.left + k.width / 2, k.top + k.height / 2, 26, document.body);
+    setTimeout(() => pesta(k.left + k.width / 2, k.top + k.height / 2, 10, document.body), 420);
   });
 
   // stiker di sudut foto layar penuh, berganti tiap pindah foto
@@ -808,6 +852,31 @@ document.getElementById("marlong").addEventListener("click", () => {
   periksa();
   tombol.addEventListener("click", () =>
     scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }));
+})();
+</script>
+<div id="petunjuk" role="status" aria-live="polite"></div>
+<script>
+// ===== NOTIF KECIL: BIODATA BISA DIKETUK =====
+(function () {
+  const kotak = document.getElementById("petunjuk"), grid = document.getElementById("grid");
+  if (!("IntersectionObserver" in window)) return;
+  let selesai = false, jam = 0;
+  function sembunyi() { clearTimeout(jam); kotak.classList.remove("tampil"); }
+  function tuntas() { selesai = true; sembunyi(); pengamat.disconnect(); }
+  function tampil() {
+    kotak.innerHTML = '<span class="p-jari" aria-hidden="true">👆</span><span class="p-teks"><strong>Biodata bisa diketuk</strong>Ketuk kartu untuk melihat detailnya.</span><button type="button" aria-label="Tutup petunjuk">✕</button><i aria-hidden="true"></i>';
+    kotak.querySelector("button").addEventListener("click", tuntas);
+    kotak.classList.add("tampil");
+    jam = setTimeout(tuntas, 6000);
+  }
+  // muncul sekali saat daftar siswa terlihat; sembunyi kalau digulir menjauh
+  const pengamat = new IntersectionObserver(d => {
+    if (selesai) return;
+    if (d[0].isIntersecting) { if (!kotak.classList.contains("tampil")) tampil(); }
+    else sembunyi();
+  }, { rootMargin: "0px 0px -35% 0px" });
+  pengamat.observe(grid);
+  document.addEventListener("biodata-dibuka", tuntas);
 })();
 </script>
 </body>
