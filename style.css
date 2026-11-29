@@ -323,3 +323,22 @@ footer .kredit{padding-top:0;margin-top:-14px;font-size:.88rem;color:#ffe2bd}
 .ig-tombol{padding:10px 22px;border-radius:99px;background:#fff;color:#8f3700;font-weight:700}
 .ig-tombol b{display:inline-block;animation:dorong 1.4s ease-in-out infinite}
 @keyframes dorong{50%{translate:5px 0}}
+
+/* ===== ANIMASI BUKA / TUTUP MEMORY ===== */
+.polaroid{padding:8px 8px 26px;gap:0}
+.polaroid.hadir.dilempar{animation:ayunan 5s ease-in-out var(--irama,0s) infinite}
+.gelombang{position:absolute;left:50%;top:50%;width:110px;height:110px;margin:-55px 0 0 -55px;border:5px solid #ff8a1f;border-radius:50%;box-shadow:0 0 28px #ffb347,inset 0 0 28px #ffd36b;pointer-events:none}
+
+/* ===== PERBAIKAN LATAR MODE FOKUS ===== */
+/* Latar digambar oleh dialog layar penuh sendiri (tanpa blur di ::backdrop, yang terpotong di sebagian HP) */
+.fokus{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px));background:#1f0d00b8;box-shadow:0 0 0 100vmax #1f0d00b8}
+.fokus[open]{display:flex;flex-direction:column;animation:redup .3s ease}
+.fokus::backdrop{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.fokus-bingkai{flex:none;width:min(420px,100%);margin:auto}
+.fokus[open] .fokus-bingkai{animation:pop .5s cubic-bezier(.2,1.35,.4,1) backwards}
+.fokus.keluar{animation:pudar .22s ease forwards}
+.fokus.keluar .fokus-bingkai{animation:pergi .22s ease forwards}
+@keyframes pudar{to{opacity:0}}
+/* efek buram diberikan ke isi halaman satu per satu, bukan ke lapisan latar */
+html:has(dialog.fokus[open]) :is(header,footer,main>:not(#grid),#grid>.kartu){filter:blur(4px)}
+@media (prefers-reduced-motion:reduce){.fokus .fokus-bingkai{animation:none!important}}

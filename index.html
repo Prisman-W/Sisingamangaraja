@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kelas 12 - Sisingamangaraja</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=0ba6d49d">
 </head>
 <body>
 <header>
@@ -377,13 +377,13 @@ addEventListener("scroll", () => {
 <script>
 // ===== MEMORY: FOTO KENANGAN =====
 (function () {
-  // [nomor file, kategori, keterangan] — ubah keterangan di sini
+  // [nomor file, kategori]
   const KENANGAN = [
-    [1,"kelas","Santai bareng di kelas"], [2,"kelas","Welcome to Sisingamangaraja"], [3,"kelas","Lambaian tangan satu kelas"], [4,"kelas","Gaya kompak di kelas"],
-    [5,"lomba","Tim Sisinga dan pialanya"], [6,"lomba","Lionqueen beraksi"], [7,"lomba","Lionqueen pose tidur"], [8,"lomba","Lionqueen dan ekspresi seru"],
-    [9,"lomba","Satu kelas dan dua piala"], [10,"lomba","Semua menunjuk ke satu arah"], [11,"lomba","Salam kompak"], [12,"lomba","Tim Sisinga bergaya"], [13,"lomba","Formasi Tim Sisinga"],
-    [14,"bersama","Seru-seruan di lapangan"], [15,"bersama","Gaya bebas di halaman sekolah"], [16,"bersama","Kompak berbaju hitam"],
-    [17,"bersama","Nongkrong seragam putih abu-abu"], [18,"bersama","Salam dari barisan putih abu-abu"], [19,"kelas","Swafoto seragam cokelat"]
+    [1,"kelas"], [2,"kelas"], [3,"kelas"], [4,"kelas"],
+    [5,"lomba"], [6,"lomba"], [7,"lomba"], [8,"lomba"],
+    [9,"lomba"], [10,"lomba"], [11,"lomba"], [12,"lomba"], [13,"lomba"],
+    [14,"bersama"], [15,"bersama"], [16,"bersama"],
+    [17,"bersama"], [18,"bersama"], [19,"kelas"]
   ];
   const berkas = (n, kecil) => "foto/memory/" + String(n).padStart(2, "0") + (kecil ? "-kecil" : "") + ".jpg";
   const $ = id => document.getElementById(id);
@@ -399,23 +399,102 @@ addEventListener("scroll", () => {
       b.style.setProperty("--i", i);
       b.style.setProperty("--miring", ((i * 7) % 9 - 4) * .7 + "deg");
       const img = document.createElement("img");
-      img.src = berkas(k[0], true); img.alt = k[2]; img.loading = "lazy"; img.decoding = "async";
-      const ket = document.createElement("span");
-      ket.textContent = k[2];
-      b.append(img, ket);
+      img.src = berkas(k[0], true); img.alt = "Foto kenangan " + k[0]; img.loading = "lazy"; img.decoding = "async";
+      b.append(img);
       b.addEventListener("click", () => lihat(i));
       return b;
     }));
   }
 
-  // foto baru dimuat setelah album dibuka
-  tombol.addEventListener("click", () => {
-    const buka = isi.hidden;
-    isi.hidden = !buka;
+  // ---- animasi buka / tutup album ----
+  const gerak = !tenang && !!Element.prototype.animate;
+  const tunggu = a => a.finished.catch(() => {});
+  let sibuk = false;
+
+  const pusat = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  // jarak dari sebuah foto ke tumpukan album
+  function keAlbum(el) {
+    const [ax, ay] = pusat(tombol.querySelector(".tumpukan")), [x, y] = pusat(el);
+    return `translate(${ax - x}px, ${ay - y}px)`;
+  }
+  function gelombang(masuk) {
+    const g = document.createElement("span");
+    g.className = "gelombang"; g.setAttribute("aria-hidden", "true");
+    tombol.querySelector(".tumpukan").append(g);
+    const bingkai = [{ transform: "scale(.2)", opacity: .95 }, { transform: "scale(3.4)", opacity: 0 }];
+    g.animate(masuk ? bingkai.reverse() : bingkai, { duration: 700, easing: "ease-out", fill: "both" }).onfinish = () => g.remove();
+  }
+  function denyut(kuat) {
+    tombol.querySelector(".tumpukan").animate(
+      [{ transform: "scale(1)" }, { transform: `scale(${1 - kuat}, ${1 - kuat * 1.4})`, offset: .25 }, { transform: `scale(${1 + kuat})`, offset: .6 }, { transform: "scale(1)" }],
+      { duration: 550, easing: "ease-out" });
+  }
+  function status(buka) {
     tombol.setAttribute("aria-expanded", buka);
     tombol.classList.toggle("terbuka", buka);
     $("teks-album").textContent = buka ? "Tutup Memory" : "Buka Memory";
-    if (buka) susun();
+  }
+
+  async function bukaAlbum() {
+    isi.hidden = false;
+    status(true);
+    susun();   // foto baru dimuat setelah album dibuka
+    if (!gerak) return;
+    const tinggi = isi.offsetHeight, atas = tombol.getBoundingClientRect().top;
+    denyut(.18); gelombang(false);
+    isi.animate([{ height: "0px" }, { height: tinggi + "px" }], { duration: 500, easing: "cubic-bezier(.22,1,.36,1)" });
+    isi.querySelector(".alat").animate([{ opacity: 0, transform: "translateY(-24px) scale(.8)" }, { opacity: 1, transform: "none" }],
+      { duration: 500, delay: 150, easing: "cubic-bezier(.3,1.5,.5,1)", fill: "backwards" });
+    // foto yang akan terlihat "dilempar" keluar dari album; sisanya muncul saat di-scroll
+    const batas = tombol.getBoundingClientRect().top + innerHeight;
+    [...galeri.children].filter(p => p.getBoundingClientRect().top < batas).forEach((p, i) => {
+      const asal = keAlbum(p), arah = i % 2 ? 1 : -1;
+      p.classList.add("hadir", "dilempar");
+      p.animate([
+        { transform: `${asal} scale(.15) rotate(${arah * 220}deg)`, opacity: 0 },
+        { opacity: 1, offset: .25 },
+        { transform: `translate(${arah * 18}px, -26px) scale(1.12) rotate(${arah * -9}deg)`, opacity: 1, offset: .72 },
+        { transform: "none", opacity: 1 }
+      ], { duration: 850, delay: 140 + i * 85, easing: "cubic-bezier(.25,.8,.3,1)", fill: "backwards" });
+    });
+    // geser layar agar foto yang keluar terlihat
+    if (atas > innerHeight * .15) tombol.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  async function tutupAlbum() {
+    status(false);
+    if (!gerak) { isi.hidden = true; return; }
+    sibuk = true; isi.inert = true;
+    const semua = [...galeri.children];
+    const terlihat = semua.filter(p => { const r = p.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
+    const jeda = Math.min(70, 450 / (terlihat.length || 1));
+    const jalan = semua.map(p => {
+      const i = terlihat.indexOf(p);
+      if (i < 0) return p.animate([{ opacity: 0 }, { opacity: 0 }], { duration: 1, fill: "forwards" });
+      const arah = i % 2 ? 1 : -1;
+      return p.animate([
+        { transform: "none", opacity: 1 },
+        { transform: `translateY(16px) scale(1.08) rotate(${arah * 7}deg)`, opacity: 1, offset: .22 },
+        { opacity: .9, offset: .78 },
+        { transform: `${keAlbum(p)} scale(.12) rotate(${arah * -240}deg)`, opacity: 0 }
+      ], { duration: 650, delay: (terlihat.length - 1 - i) * jeda, easing: "cubic-bezier(.5,0,.75,.4)", fill: "forwards" });
+    });
+    jalan.push(isi.querySelector(".alat").animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-24px) scale(.8)" }],
+      { duration: 350, fill: "forwards" }));
+    await Promise.all(jalan.map(tunggu));
+    denyut(.22); gelombang(true);
+    isi.style.overflow = "hidden";
+    const lipat = isi.animate([{ height: isi.offsetHeight + "px" }, { height: "0px" }], { duration: 420, easing: "cubic-bezier(.65,0,.35,1)", fill: "forwards" });
+    await tunggu(lipat);
+    isi.hidden = true; isi.inert = false; isi.style.overflow = "";
+    jalan.concat(lipat).forEach(a => a.cancel());
+    galeri.replaceChildren();
+    sibuk = false;
+  }
+
+  tombol.addEventListener("click", () => {
+    if (sibuk) return;
+    if (isi.hidden) bukaAlbum(); else tutupAlbum();
   });
 
   isi.querySelector(".saring").addEventListener("click", e => {
@@ -438,20 +517,45 @@ addEventListener("scroll", () => {
   function tampil(i) {
     posisi = (i + daftar.length) % daftar.length;
     const k = daftar[posisi];
-    gambar.src = berkas(k[0]); gambar.alt = k[2];
-    teks.textContent = k[2] + "  •  " + (posisi + 1) + " / " + daftar.length;
+    gambar.src = berkas(k[0]); gambar.alt = "Foto kenangan " + k[0];
+    teks.textContent = (posisi + 1) + " / " + daftar.length;
     gambar.classList.remove("masuk"); void gambar.offsetWidth; gambar.classList.add("masuk");
   }
   function berhenti() { clearInterval(jam); jam = null; tPutar.textContent = "▶ Putar"; d.classList.remove("memutar"); }
   function putar() { berhenti(); jam = setInterval(() => tampil(posisi + 1), 3500); tPutar.textContent = "❚❚ Jeda"; d.classList.add("memutar"); }
-  function lihat(i) { tampil(i); document.documentElement.classList.add("terkunci"); d.showModal(); }
+  function menujuKecil() {
+    const kecil = galeri.children[posisi], r = kecil && kecil.getBoundingClientRect();
+    if (!r || r.bottom < 0 || r.top > innerHeight) return "scale(.5)";
+    const [x, y] = pusat(kecil), [fx, fy] = pusat(d.querySelector("figure"));
+    return `translate(${x - fx}px, ${y - fy}px) scale(.2)`;
+  }
+  let menutup = false;
+  function lihat(i) {
+    tampil(i); document.documentElement.classList.add("terkunci"); d.showModal();
+    if (!gerak) return;
+    gambar.classList.remove("masuk");
+    d.querySelector("figure").animate([{ transform: menujuKecil() + " rotate(-12deg)", opacity: 0 }, { opacity: 1, offset: .3 }, { transform: "none", opacity: 1 }],
+      { duration: 550, easing: "cubic-bezier(.3,1.3,.5,1)" });
+  }
+  async function tutupFoto() {
+    if (!gerak) return d.close();
+    if (menutup) return;
+    menutup = true; berhenti();
+    const a = d.querySelector("figure").animate([{ transform: "none", opacity: 1 }, { transform: menujuKecil() + " rotate(12deg)", opacity: 0 }],
+      { duration: 420, easing: "cubic-bezier(.5,0,.7,.4)", fill: "forwards" });
+    const b = d.animate([{ opacity: 1 }, { opacity: 1, offset: .35 }, { opacity: 0 }], { duration: 420, fill: "forwards" });
+    await Promise.all([tunggu(a), tunggu(b)]);
+    d.close(); a.cancel(); b.cancel();
+    menutup = false;
+  }
   function geser(arah) { berhenti(); tampil(posisi + arah); }
 
   d.querySelector(".p-mundur").addEventListener("click", () => geser(-1));
   d.querySelector(".p-maju").addEventListener("click", () => geser(1));
   tPutar.addEventListener("click", () => jam ? berhenti() : putar());
-  d.querySelector(".p-tutup").addEventListener("click", () => d.close());
-  d.addEventListener("click", e => { if (e.target === d) d.close(); });
+  d.querySelector(".p-tutup").addEventListener("click", tutupFoto);
+  d.addEventListener("cancel", e => { e.preventDefault(); tutupFoto(); });
+  d.addEventListener("click", e => { if (e.target === d) tutupFoto(); });
   d.addEventListener("close", () => { berhenti(); document.documentElement.classList.remove("terkunci"); });
   d.addEventListener("keydown", e => { if (e.key === "ArrowLeft") geser(-1); if (e.key === "ArrowRight") geser(1); });
   gambar.addEventListener("touchstart", e => awalX = e.touches[0].clientX, { passive: true });
