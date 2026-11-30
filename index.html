@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kelas 12 - Sisingamangaraja</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap">
-<link rel="stylesheet" href="style.css?v=ccd071da">
+<link rel="stylesheet" href="style.css?v=1bad2635">
 </head>
 <body>
 <header>
@@ -97,7 +97,7 @@
       <small>34 siswa</small>
     </button>
     <div id="isi-biodata" hidden>
-      <p class="catatan">34 siswa. Ketuk kartu untuk melihat biodata. Kartu kecil belum diisi.</p>
+      <p class="catatan">34 siswa. Ketuk kartu untuk melihat biodata. Kartu kecil masih kosong: ketuk kartu nomormu untuk mengisinya.</p>
       <input type="search" id="cari" placeholder="Cari nama, hobi, atau cita-cita" aria-label="Cari siswa">
       <div class="grid" id="grid"></div>
       <p id="kosong" aria-live="polite"></p>
@@ -214,7 +214,8 @@ function tampilkan(kata = "") {
     }
     const nomor = String(siswa.indexOf(s) + 1).padStart(2, "0");
     kartu.classList.add("varian-" + (siswa.indexOf(s) % 3));
-    if (!s.hobi && !s.citaCita) kartu.classList.add("slot");
+    const kosong = !s.hobi && !s.citaCita && !s.motto && !s.foto;
+    if (kosong) kartu.classList.add("slot");
 
     const sampul = buat("div", "", "sampul");
     sampul.append(buat("span", "No. " + nomor, "nomor"), buat("span", "Kelas 12", "label-kelas"));
@@ -226,7 +227,7 @@ function tampilkan(kata = "") {
     const cita = buat("div", "", "cita");
     cita.append(buat("small", "Cita-cita"), buat("strong", s.citaCita || "Belum diisi"));
 
-    isi.append(cincin, buat("h3", s.nama), buat("p", s.panggilan || "Data belum diisi", "panggilan"), hobi, cita);
+    isi.append(cincin, buat("h3", s.nama), buat("p", s.panggilan || (kosong ? "Ketuk untuk mengisi" : ""), "panggilan"), hobi, cita);
     if (s.motto) isi.append(buat("blockquote", s.motto));
     kartu.append(sampul, isi);
     hiasLatar(kartu, sampul, s);
@@ -632,6 +633,8 @@ addEventListener("scroll", () => {
   bingkai.append(api.kanvas, lapisBara);
 
   function buka(kartu) {
+    // kartu yang masih kosong membuka form pengisian
+    if (kartu.matches("#grid .kartu.slot")) { document.dispatchEvent(new CustomEvent("isi-kosong", { detail: kartu })); return; }
     const salinan = kartu.cloneNode(true);
     salinan.classList.remove("halus", "tunggu", "jeda");
     ["style", "tabindex", "role", "aria-label", "aria-haspopup", "id"].forEach(a => salinan.removeAttribute(a));
@@ -686,7 +689,7 @@ addEventListener("scroll", () => {
       k.tabIndex = 0;
       k.setAttribute("role", "button");
       k.setAttribute("aria-haspopup", "dialog");
-      k.setAttribute("aria-label", "Buka biodata " + k.querySelector("h3").textContent);
+      k.setAttribute("aria-label", (k.matches(".slot") ? "Isi biodata " : "Buka biodata ") + k.querySelector("h3").textContent);
     });
   }
   siapkan();
@@ -1153,6 +1156,214 @@ const PENGURUS = {
       pengamat.observe(el);
     });
   }
+})();
+</script>
+<dialog class="isi-form" id="dialog-isi" aria-labelledby="judul-isi">
+  <form id="form-biodata" autocomplete="off">
+    <div class="kepala"><h2 id="judul-isi">Isi Biodata</h2><button type="button" class="tutup-form" aria-label="Tutup form">✕</button></div>
+    <p class="keterangan">Isi hanya biodata milikmu. Data dan foto diperiksa dulu oleh pengelola web. Setelah disetujui, keduanya bisa dilihat siapa saja. Jangan tulis alamat, nomor HP, tanggal lahir, atau NISN.</p>
+    <label class="pilih-foto"><input type="file" name="foto" accept="image/*"><span class="bingkai-foto" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg><img id="pratinjau-foto" alt="" hidden></span><span class="ajakan"><b>Foto kamu</b><small>Wajib. Pilih foto diri sendiri dengan wajah terlihat jelas.</small><u id="teks-foto">Pilih foto</u></span></label>
+    <label><span>Nama lengkap</span><input name="nama" required minlength="3" maxlength="60" placeholder="Nama sesuai absen"></label>
+    <label><span>Nama panggilan <small>boleh dikosongkan</small></span><input name="panggilan" maxlength="20" placeholder="Contoh: Andi"></label>
+    <label><span>Hobi</span><input name="hobi" required maxlength="60" placeholder="Contoh: Membaca, Futsal"></label>
+    <label><span>Cita-cita</span><input name="cita_cita" required maxlength="60" placeholder="Contoh: Guru"></label>
+    <label><span>Motto <small>boleh dikosongkan</small></span><textarea name="motto" rows="2" maxlength="120" placeholder="Kalimat penyemangatmu"></textarea></label>
+    <input class="jebakan" name="situs" tabindex="-1" aria-hidden="true">
+    <label class="setuju"><input type="checkbox" name="setuju" required><span>Ini data dan foto saya sendiri, dan saya setuju keduanya ditampilkan di web.</span></label>
+    <p class="status" id="status-form" role="status"></p>
+    <button type="submit" class="kirim">Kirim Biodata</button>
+  </form>
+</dialog>
+<script>
+// ===== ISI BIODATA KOSONG (SUPABASE) =====
+// ISI DUA BARIS INI dari Supabase. Hanya boleh publishable key (sb_publishable_...).
+// JANGAN PERNAH menaruh secret key (sb_secret_...) atau password database di sini.
+const SUPABASE = { url: "", kunci: "" };
+
+(function () {
+  const dialog = document.getElementById("dialog-isi"), form = document.getElementById("form-biodata");
+  const judul = document.getElementById("judul-isi"), status = document.getElementById("status-form"), kirim = form.querySelector(".kirim");
+  const pratinjau = document.getElementById("pratinjau-foto"), teksFoto = document.getElementById("teks-foto"), inputFoto = form.elements.foto;
+  const terhubung = /^https:\/\/[^/]+/.test(SUPABASE.url) && SUPABASE.kunci.startsWith("sb_publishable_");
+  const dasar = () => SUPABASE.url.replace(/\/+$/, "");
+  const kepala = tambahan => Object.assign({ apikey: SUPABASE.kunci }, tambahan);
+  const kepalaFoto = tambahan => kepala(Object.assign({ Authorization: "Bearer " + SUPABASE.kunci }, tambahan));
+  const KOLOM = ["nama", "panggilan", "hobi", "cita_cita", "motto"];
+  const pesan = (teks, jenis) => { status.textContent = teks; status.className = "status " + (jenis || ""); };
+  const gerak = () => !!Element.prototype.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let nomor = 0, foto = null, terunggah = "", giliran = 0, mengolah = false, menutup = false, jalan = [], asal = null;
+
+  const cariKartu = () => [...document.querySelectorAll("#grid .kartu")].find(k => k.querySelector(".nomor").textContent === "No. " + String(nomor).padStart(2, "0"));
+  const hentikan = () => { jalan.forEach(a => a.cancel()); jalan = []; };
+
+  function hapusFoto() {
+    giliran++;
+    foto = null; terunggah = ""; mengolah = false;
+    if (pratinjau.src) URL.revokeObjectURL(pratinjau.src);
+    pratinjau.removeAttribute("src");
+    pratinjau.hidden = true;
+    teksFoto.textContent = "Pilih foto";
+  }
+
+  // posisi & ukuran kartu asal, dinyatakan sebagai transform dari posisi dialog
+  function keKartu() {
+    const k = asal && asal.isConnected ? asal.getBoundingClientRect() : null;
+    if (!k || !k.width || k.bottom < 0 || k.top > innerHeight) return "translateY(26px) scale(.94)";
+    const d = dialog.getBoundingClientRect();
+    return `translate(${k.left - d.left}px, ${k.top - d.top}px) scale(${k.width / d.width}, ${k.height / d.height})`;
+  }
+  function latar(dari, ke, durasi) {   // meredupkan latar belakang bila browser mendukung
+    try { jalan.push(dialog.animate([{ opacity: dari }, { opacity: ke }], { duration: durasi, fill: "both", pseudoElement: "::backdrop" })); } catch (galat) {}
+  }
+
+  function buka(kartu) {
+    if (dialog.open) return;
+    const n = Number(kartu.querySelector(".nomor").textContent.replace(/\D/g, ""));
+    if (n !== nomor) { form.reset(); hapusFoto(); nomor = n; }   // isian disimpan jika kartu yang sama dibuka lagi
+    judul.textContent = "Isi Biodata No. " + String(n).padStart(2, "0");
+    pesan(terhubung ? "" : "Form belum terhubung ke database, jadi data belum bisa dikirim.", "info");
+    asal = kartu;
+    document.documentElement.classList.add("terkunci");
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    hentikan();
+    if (!gerak()) return;
+    const awal = keKartu();
+    asal.style.visibility = "hidden";   // kartu seolah membesar menjadi form
+    jalan = [
+      dialog.animate([{ transform: awal, opacity: .4 }, { opacity: 1, offset: .45 }, { transform: "none", opacity: 1 }], { duration: 460, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" }),
+      form.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, delay: 130, easing: "ease-out", fill: "backwards" })
+    ];
+    latar(0, 1, 300);
+  }
+
+  async function tutup() {
+    if (menutup || !dialog.open) return;
+    menutup = true;
+    if (gerak()) {
+      hentikan();
+      if (asal && !asal.isConnected) asal = cariKartu();
+      jalan = [
+        form.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: "ease-in", fill: "forwards" }),
+        dialog.animate([{ transform: "none", opacity: 1 }, { opacity: 1, offset: .6 }, { transform: keKartu(), opacity: 0 }], { duration: 340, easing: "cubic-bezier(.5,0,.2,1)", fill: "forwards" })
+      ];
+      latar(1, 0, 340);
+      await Promise.all(jalan.map(a => a.finished.catch(() => {})));
+    }
+    dialog.close();
+  }
+
+  document.addEventListener("isi-kosong", e => buka(e.detail));
+  form.querySelector(".tutup-form").addEventListener("click", tutup);
+  dialog.addEventListener("cancel", e => { e.preventDefault(); tutup(); });
+  dialog.addEventListener("click", e => { if (e.target === dialog) tutup(); });
+  dialog.addEventListener("close", () => {
+    menutup = false;
+    hentikan();
+    if (asal) asal.style.visibility = "";
+    document.documentElement.classList.remove("terkunci");
+  });
+
+  // foto diperkecil di HP pengisi; hasil gambar ulang tidak membawa data lokasi (EXIF)
+  async function olahFoto(berkas) {
+    const alamat = URL.createObjectURL(berkas);
+    try {
+      const gambar = new Image();
+      gambar.src = alamat;
+      await gambar.decode();
+      const skala = Math.min(1, 720 / Math.max(gambar.naturalWidth, gambar.naturalHeight));
+      const kanvas = document.createElement("canvas");
+      kanvas.width = Math.max(1, Math.round(gambar.naturalWidth * skala));
+      kanvas.height = Math.max(1, Math.round(gambar.naturalHeight * skala));
+      const g = kanvas.getContext("2d");
+      g.fillStyle = "#fff";
+      g.fillRect(0, 0, kanvas.width, kanvas.height);
+      g.drawImage(gambar, 0, 0, kanvas.width, kanvas.height);
+      const hasil = await new Promise(selesai => kanvas.toBlob(selesai, "image/jpeg", .82));
+      if (!hasil || hasil.size > 1048576) throw new Error("terlalu besar");
+      return hasil;
+    } finally { URL.revokeObjectURL(alamat); }
+  }
+  inputFoto.addEventListener("change", async () => {
+    const berkas = inputFoto.files[0];
+    hapusFoto();
+    if (!berkas) return;
+    const ini = giliran;
+    mengolah = true;
+    teksFoto.textContent = "Menyiapkan foto...";
+    try {
+      const hasil = await olahFoto(berkas);
+      if (ini !== giliran) return;
+      foto = hasil;
+      pratinjau.src = URL.createObjectURL(hasil);
+      pratinjau.hidden = false;
+      teksFoto.textContent = "Ganti foto";
+      pesan("");
+    } catch (galat) {
+      if (ini !== giliran) return;
+      inputFoto.value = "";
+      teksFoto.textContent = "Pilih foto";
+      pesan("Foto tidak bisa dibaca. Pilih foto lain berformat JPG atau PNG.", "gagal");
+    }
+    mengolah = false;
+  });
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (kirim.disabled) return;
+    const data = { no_absen: nomor };
+    KOLOM.forEach(k => data[k] = form.elements[k].value.trim());
+    if (mengolah) { pesan("Foto masih disiapkan. Tunggu sebentar.", "info"); return; }
+    if (!foto) { pesan("Pilih foto kamu dulu.", "gagal"); inputFoto.focus(); return; }
+    if (data.nama.length < 3) { pesan("Nama lengkap minimal 3 huruf.", "gagal"); form.elements.nama.focus(); return; }
+    if (form.elements.situs.value) return;   // kolom tersembunyi hanya diisi robot spam
+    if (!terhubung) { pesan("Data belum terkirim: form belum terhubung ke database. Hubungi pengelola web.", "gagal"); return; }
+    kirim.disabled = true;
+    pesan("Mengirim...", "info");
+    const untuk = giliran;
+    try {
+      let berkas = terunggah;
+      if (!berkas) {
+        const acak = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, "0")).join("") + ".jpg";
+        const unggah = await fetch(dasar() + "/storage/v1/object/foto-siswa/" + acak, { method: "POST", headers: kepalaFoto({ "Content-Type": "image/jpeg" }), body: foto });
+        if (!unggah.ok) throw new Error(unggah.status);
+        berkas = acak;
+        if (untuk === giliran) terunggah = acak;
+      }
+      data.foto = berkas;
+      const jawab = await fetch(dasar() + "/rest/v1/biodata", { method: "POST", headers: kepala({ "Content-Type": "application/json", Prefer: "return=minimal" }), body: JSON.stringify(data) });
+      if (!jawab.ok) throw new Error(jawab.status);
+      if (untuk === giliran) { form.reset(); hapusFoto(); }
+      pesan("Biodata dan foto terkirim. Data tampil setelah disetujui pengelola web.", "berhasil");
+    } catch (galat) {
+      pesan("Data belum terkirim. Periksa internet, lalu coba lagi. Kalau tetap gagal, hubungi pengelola web.", "gagal");
+    } finally {
+      kirim.disabled = false;
+    }
+  });
+
+  // isi kartu siswa dengan data & foto yang sudah disetujui
+  async function muat() {
+    try {
+      const jawab = await fetch(dasar() + "/rest/v1/biodata?select=no_absen,foto," + KOLOM.join(",") + "&disetujui=eq.true", { headers: kepala() });
+      if (!jawab.ok) return;
+      const baris = await jawab.json();
+      const segarkan = () => tampilkan(document.getElementById("cari").value);
+      baris.forEach(b => {
+        const s = siswa[b.no_absen - 1];
+        if (s) Object.assign(s, { nama: b.nama, panggilan: b.panggilan, hobi: b.hobi, citaCita: b.cita_cita, motto: b.motto });
+      });
+      segarkan();
+      await Promise.allSettled(baris.map(async b => {
+        const s = siswa[b.no_absen - 1];
+        if (!s || !b.foto) return;
+        const gambar = await fetch(dasar() + "/storage/v1/object/authenticated/foto-siswa/" + encodeURIComponent(b.foto), { headers: kepalaFoto() });
+        if (gambar.ok) s.foto = URL.createObjectURL(await gambar.blob());
+      }));
+      segarkan();
+    } catch (galat) { /* tanpa koneksi: web tetap memakai data bawaan */ }
+  }
+  if (terhubung) muat();
 })();
 </script>
 <script>

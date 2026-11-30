@@ -664,3 +664,37 @@ header .menu-awal a:focus-visible{outline:3px solid var(--emas-ulos);outline-off
 @keyframes permata-ikon{0%,36%,100%{rotate:0deg;scale:1}10%{rotate:-12deg;scale:1.14}20%{rotate:10deg;scale:1.14}28%{rotate:-4deg}}
 /* tujuan tombol tidak menempel ke tepi atas layar */
 #pahlawan,#wali-kelas,#struktur,#memory,#siswa{scroll-margin-top:18px}
+
+/* ===== FORM ISI BIODATA ===== */
+.isi-form{width:min(440px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;border:0;border-radius:20px;background:#fffaf3;color:#2c130a;overflow:auto;overscroll-behavior:contain}
+.isi-form::backdrop{background:#1c0a05b3}
+.isi-form form{display:flex;flex-direction:column;gap:12px;padding:16px 18px 20px;text-align:left}
+.isi-form .kepala{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.isi-form h2{margin:0;font-size:1.3rem;color:#8f2408;text-align:left}
+.isi-form .tutup-form{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:#f6e3d2;color:#6d1d06;font-size:1rem;cursor:pointer}
+.isi-form .keterangan{margin:0;padding:10px 12px;border-radius:12px;background:#ffeccb;font-size:.85rem;line-height:1.5}
+.isi-form label{display:flex;flex-direction:column;gap:5px;font-size:.9rem;font-weight:700}
+.isi-form label small{margin-left:4px;font-weight:400;color:#7a5a4b}
+.isi-form :is(input,select,textarea){box-sizing:border-box;width:100%;min-height:44px;padding:9px 12px;border:1.5px solid #d9b59c;border-radius:10px;background:#fff;color:#2c130a;font-family:inherit;font-size:16px}
+.isi-form textarea{resize:vertical}
+.isi-form .setuju{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;line-height:1.45}
+.isi-form .setuju input{flex:none;width:22px;height:22px;min-height:0;margin:0;accent-color:#9b1f0c}
+.isi-form .jebakan{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.isi-form .status{margin:0;font-size:.88rem;font-weight:600;line-height:1.45}
+.isi-form .status:empty{display:none}
+.isi-form .status.info{color:#7a4a00}.isi-form .status.gagal{color:#a8120a}.isi-form .status.berhasil{color:#176b2c}
+.isi-form .kirim{min-height:50px;border:0;border-radius:14px;background:#b3360c;color:#fff;font-family:inherit;font-size:1.02rem;font-weight:700;cursor:pointer}
+.isi-form .kirim:disabled{opacity:.6;cursor:progress}
+.isi-form :is(input,select,textarea,button):focus-visible{outline:3px solid #e8930c;outline-offset:2px}
+
+/* pilih foto */
+.isi-form .pilih-foto{position:relative;flex-direction:row;align-items:center;gap:14px;padding:12px;border:2px dashed #d99a6c;border-radius:14px;background:#fff;cursor:pointer}
+.isi-form .pilih-foto input{position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:0;opacity:0;cursor:pointer}
+.isi-form .pilih-foto:focus-within{outline:3px solid #e8930c;outline-offset:2px}
+.bingkai-foto{position:relative;display:grid;place-items:center;flex:none;width:76px;height:76px;overflow:hidden;border:3px solid #ffc247;border-radius:50%;background:#ffeccb;color:#9b1f0c}
+.bingkai-foto svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.bingkai-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.pilih-foto .ajakan{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.isi-form .pilih-foto .ajakan small{margin:0;line-height:1.4}
+.pilih-foto .ajakan u{color:#9b1f0c;text-underline-offset:3px}
+.isi-form{transform-origin:0 0}
