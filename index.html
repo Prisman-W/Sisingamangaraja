@@ -1361,6 +1361,7 @@ const SUPABASE = { url: "https://ktjgaltbwextoxcywasz.supabase.co", kunci: "sb_p
         if (gambar.ok) s.foto = URL.createObjectURL(await gambar.blob());
       }));
       segarkan();
+      document.dispatchEvent(new CustomEvent("foto-baru"));
     } catch (galat) { /* tanpa koneksi: web tetap memakai data bawaan */ }
   }
   if (terhubung) muat();
@@ -1395,6 +1396,40 @@ document.getElementById("marlong").addEventListener("click", () => {
     kartu.append(wajah, buat("u"), buat("u"));
     panggung.append(kartu);
   });
+
+  // foto di tombol "Lihat Biodata" dan "Buka Biodata" mengikuti data yang sudah disetujui
+  document.addEventListener("foto-baru", () => {
+    const berfoto = siswa.filter(s => s.foto);
+    // foto kiriman siswa (blob:) didahulukan, lalu foto bawaan web
+    const daftar = [...berfoto.filter(s => s.foto.startsWith("blob:")), ...berfoto.filter(s => !s.foto.startsWith("blob:"))];
+    const gambar = (s, n) => {
+      const img = buat("img"); img.src = s.foto; img.alt = "";
+      if (n !== undefined) img.style.setProperty("--n", n);
+      return img;
+    };
+    const diTombol = () => [...document.querySelectorAll(".utama .wajah > :not(.sisa)")];
+    const diOrbit = () => [...panggung.querySelectorAll(".satelit > :first-child")];
+    diTombol().forEach((el, i) => { if (daftar[i]) el.replaceWith(gambar(daftar[i], i)); });
+    diOrbit().forEach((el, i) => { if (daftar[i]) el.replaceWith(gambar(daftar[i])); });
+
+    // kalau foto lebih banyak daripada tempatnya, semuanya tampil bergiliran
+    if (!gerak()) return;
+    const giliran = (ambil, nomorUrut) => {
+      const jumlah = ambil().length;
+      if (daftar.length <= jumlah) return;
+      let berikut = jumlah, tempat = 0;
+      setInterval(() => {
+        if (document.hidden) return;
+        const lama = ambil()[tempat];
+        const baru = gambar(daftar[berikut % daftar.length], nomorUrut ? tempat : undefined);
+        lama.replaceWith(baru);
+        baru.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, easing: "ease-out" });
+        berikut++; tempat = (tempat + 1) % jumlah;
+      }, 3600);
+    };
+    giliran(diTombol, true);
+    giliran(diOrbit, false);
+  }, { once: true });
 
   function status(buka) {
     tombol.setAttribute("aria-expanded", String(buka));
