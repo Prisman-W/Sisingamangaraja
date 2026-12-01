@@ -698,3 +698,14 @@ header .menu-awal a:focus-visible{outline:3px solid var(--emas-ulos);outline-off
 .isi-form .pilih-foto .ajakan small{margin:0;line-height:1.4}
 .pilih-foto .ajakan u{color:#9b1f0c;text-underline-offset:3px}
 .isi-form{transform-origin:0 0}
+
+/* ===== PERTANYAAN SEBELUM MENGIRIM ===== */
+.konfirmasi{padding:14px;border:2px solid #e9a13a;border-radius:14px;background:#fff;text-align:center}
+.konfirmasi[hidden]{display:none}
+.konfirmasi p{margin:0 0 6px;font-size:1.05rem;font-weight:800;line-height:1.35;color:#8f2408}
+.konfirmasi small{display:block;line-height:1.45;color:#7a5a4b}
+.konfirmasi div{display:flex;gap:10px;margin-top:12px}
+.konfirmasi button{flex:1;min-height:48px;border:2px solid #b3360c;border-radius:12px;font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer}
+.konfirmasi .tidak{background:#fff;color:#9b1f0c}
+.konfirmasi .ya{background:#b3360c;color:#fff}
+.isi-form .kirim[hidden]{display:none}

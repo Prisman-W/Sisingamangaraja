@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kelas 12 - Sisingamangaraja</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap">
-<link rel="stylesheet" href="style.css?v=1bad2635">
+<link rel="stylesheet" href="style.css?v=b84c275f">
 </head>
 <body>
 <header>
@@ -1161,7 +1161,7 @@ const PENGURUS = {
 <dialog class="isi-form" id="dialog-isi" aria-labelledby="judul-isi">
   <form id="form-biodata" autocomplete="off">
     <div class="kepala"><h2 id="judul-isi">Isi Biodata</h2><button type="button" class="tutup-form" aria-label="Tutup form">✕</button></div>
-    <p class="keterangan">Isi hanya biodata milikmu. Data dan foto diperiksa dulu oleh pengelola web. Setelah disetujui, keduanya bisa dilihat siapa saja. Jangan tulis alamat, nomor HP, tanggal lahir, atau NISN.</p>
+    <p class="keterangan">Isi hanya biodata milikmu. Data dan foto yang dikirim langsung tampil di web dan bisa dilihat siapa saja. Jangan tulis alamat, nomor HP, tanggal lahir, atau NISN.</p>
     <label class="pilih-foto"><input type="file" name="foto" accept="image/*"><span class="bingkai-foto" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg><img id="pratinjau-foto" alt="" hidden></span><span class="ajakan"><b>Foto kamu</b><small>Wajib. Pilih foto diri sendiri dengan wajah terlihat jelas.</small><u id="teks-foto">Pilih foto</u></span></label>
     <label><span>Nama lengkap</span><input name="nama" required minlength="3" maxlength="60" placeholder="Nama sesuai absen"></label>
     <label><span>Nama panggilan <small>boleh dikosongkan</small></span><input name="panggilan" maxlength="20" placeholder="Contoh: Andi"></label>
@@ -1172,6 +1172,11 @@ const PENGURUS = {
     <label class="setuju"><input type="checkbox" name="setuju" required><span>Ini data dan foto saya sendiri, dan saya setuju keduanya ditampilkan di web.</span></label>
     <p class="status" id="status-form" role="status"></p>
     <button type="submit" class="kirim">Kirim Biodata</button>
+    <div class="konfirmasi" id="konfirmasi" role="group" aria-labelledby="tanya-siswa" hidden>
+      <p id="tanya-siswa">Apakah Anda Siswa Sisingamangaraja?</p>
+      <small>Jika Ya, data dan foto langsung tampil di web dan bisa dilihat siapa saja.</small>
+      <div><button type="button" class="tidak">Tidak</button><button type="button" class="ya">Ya</button></div>
+    </div>
   </form>
 </dialog>
 <script>
@@ -1308,8 +1313,19 @@ const SUPABASE = { url: "https://ktjgaltbwextoxcywasz.supabase.co", kunci: "sb_p
     mengolah = false;
   });
 
-  form.addEventListener("submit", async e => {
-    e.preventDefault();
+  const konfirmasi = document.getElementById("konfirmasi");
+  const tanya = tampil => { konfirmasi.hidden = !tampil; kirim.hidden = tampil; };
+  form.addEventListener("input", () => tanya(false));   // isian berubah: periksa ulang dulu
+  dialog.addEventListener("close", () => tanya(false));
+  konfirmasi.querySelector(".tidak").addEventListener("click", () => {
+    tanya(false);
+    pesan("Data tidak dikirim. Form ini hanya untuk siswa Sisingamangaraja.", "info");
+  });
+  konfirmasi.querySelector(".ya").addEventListener("click", () => { tanya(false); kirimData(true); });
+  form.addEventListener("submit", e => { e.preventDefault(); kirimData(false); });
+
+  // periksa isian; data baru dikirim setelah pertanyaan dijawab "Ya"
+  async function kirimData(sudahYa) {
     if (kirim.disabled) return;
     const data = { no_absen: nomor };
     KOLOM.forEach(k => data[k] = form.elements[k].value.trim());
@@ -1318,6 +1334,14 @@ const SUPABASE = { url: "https://ktjgaltbwextoxcywasz.supabase.co", kunci: "sb_p
     if (data.nama.length < 3) { pesan("Nama lengkap minimal 3 huruf.", "gagal"); form.elements.nama.focus(); return; }
     if (form.elements.situs.value) return;   // kolom tersembunyi hanya diisi robot spam
     if (!terhubung) { pesan("Data belum terkirim: form belum terhubung ke database. Hubungi pengelola web.", "gagal"); return; }
+    if (!sudahYa) {
+      if (!form.reportValidity()) return;
+      pesan("");
+      tanya(true);
+      konfirmasi.scrollIntoView({ block: "nearest" });
+      konfirmasi.querySelector(".tidak").focus({ preventScroll: true });
+      return;
+    }
     kirim.disabled = true;
     pesan("Mengirim...", "info");
     const untuk = giliran;
@@ -1332,15 +1356,20 @@ const SUPABASE = { url: "https://ktjgaltbwextoxcywasz.supabase.co", kunci: "sb_p
       }
       data.foto = berkas;
       const jawab = await fetch(dasar() + "/rest/v1/biodata", { method: "POST", headers: kepala({ "Content-Type": "application/json", Prefer: "return=minimal" }), body: JSON.stringify(data) });
+      if (jawab.status === 409) {   // nomor ini sudah ditempati data lain
+        pesan("No. " + String(data.no_absen).padStart(2, "0") + " sudah terisi. Muat ulang web. Kalau itu bukan datamu, hubungi pengelola web.", "gagal");
+        return;
+      }
       if (!jawab.ok) throw new Error(jawab.status);
       if (untuk === giliran) { form.reset(); hapusFoto(); }
-      pesan("Biodata dan foto terkirim. Data tampil setelah disetujui pengelola web.", "berhasil");
+      pesan("Biodata dan foto terkirim, dan sudah tampil di web.", "berhasil");
+      muat();
     } catch (galat) {
       pesan("Data belum terkirim. Periksa internet, lalu coba lagi. Kalau tetap gagal, hubungi pengelola web.", "gagal");
     } finally {
       kirim.disabled = false;
     }
-  });
+  }
 
   // isi kartu siswa dengan data & foto yang sudah disetujui
   async function muat() {
