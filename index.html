@@ -18,7 +18,7 @@
     <p>Satu kelas, sejuta cerita.</p>
     <nav class="menu-awal" aria-label="Menuju bagian web">
       <a class="tombol utama" href="#siswa">
-        <span class="wajah" aria-hidden="true"><img src="foto/prisman.jpg" alt="" style="--n:0"><img src="foto/weslay.jpg" alt="" style="--n:1"><i style="--n:2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 21c0-4.500 3.300-7 7.500-7s7.500 2.500 7.500 7"/></svg></i><i class="sisa" style="--n:3">+31</i></span>
+        <span class="wajah" aria-hidden="true"><i style="--n:0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 21c0-4.500 3.300-7 7.500-7s7.500 2.500 7.500 7"/></svg></i><i style="--n:1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 21c0-4.500 3.300-7 7.500-7s7.500 2.500 7.500 7"/></svg></i><i style="--n:2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 21c0-4.500 3.300-7 7.500-7s7.500 2.500 7.500 7"/></svg></i><i class="sisa" style="--n:3">+31</i></span>
         <span class="teks"><b>Lihat Biodata</b><small>34 siswa kelas kami</small></span>
         <span class="turun" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9.500l6 6 6-6"/></svg></span>
       </a>
@@ -109,8 +109,8 @@
 // GANTI data contoh di bawah ini dengan data siswa.
 // foto: isi dengan nama file (mis. "foto/andi.jpg"), atau kosongkan untuk memakai inisial.
 const siswa = [
-  { nama: "Prisman Warasi", panggilan: "Prisman", hobi: "Coding, AI Enthusiast", citaCita: "Web Developer", motto: "Beyond Your Limit", foto: "foto/prisman.jpg" },
-  { nama: "Weslay Gus Grasewan Gulo", panggilan: "Wesli", hobi: "Running", citaCita: "TNI", motto: "", foto: "foto/weslay.jpg" },
+  { nama: "Siswa 01", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
+  { nama: "Siswa 02", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
   { nama: "Siswa 03", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
   { nama: "Siswa 04", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
   { nama: "Siswa 05", panggilan: "", hobi: "", citaCita: "", motto: "", foto: "" },
@@ -1403,6 +1403,7 @@ document.getElementById("marlong").addEventListener("click", () => {
   // kalau kartunya tersembunyi karena pencarian, tampilkan lagi semua siswa
   if (!cari()) { document.getElementById("cari").value = ""; tampilkan(); }
   const kartu = cari();
+  if (!kartu) return;   // data dari database belum dimuat atau sedang dikosongkan
   kartu.dataset.api = "ya";   // versi Marlong: kartu yang terbakar
   kartu.click();
 });
